@@ -1,0 +1,69 @@
+{
+  "rule": "block-margins",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 70
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 105
+              },
+              {
+                "text": "d",
+                "x": 50,
+                "y": 125
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 80
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 115
+              },
+              {
+                "text": "d",
+                "x": 40,
+                "y": 135
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

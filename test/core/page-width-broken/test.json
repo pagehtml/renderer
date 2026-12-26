@@ -1,0 +1,44 @@
+{
+  "rule": "page-width-broken",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaaaaa"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaaaaa"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          },
+          {}
+        ]
+      }
+    }
+  ]
+}

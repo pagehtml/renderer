@@ -1,0 +1,41 @@
+{
+  "rule": "break-dictionary",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "บ้านบ้านบ้านมามา"
+              },
+              {
+                "text": "เร็วๆ"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "บ้านบ้านบ้านมามาเร็ว"
+              },
+              {
+                "text": "ๆ"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

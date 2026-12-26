@@ -1,0 +1,39 @@
+{
+  "rule": "page-margin",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 0
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 94.49
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

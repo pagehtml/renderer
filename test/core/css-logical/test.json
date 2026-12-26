@@ -1,0 +1,53 @@
+{
+  "rule": "css-logical",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa",
+                "x": 110,
+                "y": 20,
+                "width": 40
+              },
+              {
+                "text": "bbbb",
+                "x": 50,
+                "y": 40,
+                "width": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa",
+                "x": 140,
+                "y": 20,
+                "width": 40
+              },
+              {
+                "text": "bbbb",
+                "x": 50,
+                "y": 40,
+                "width": 40
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

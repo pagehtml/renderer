@@ -1,0 +1,65 @@
+{
+  "rule": "break-uax14",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa"
+              },
+              {
+                "text": "bbbbbbbbb-55555"
+              },
+              {
+                "text": "aaaaaaaaaaaaaaa-"
+              },
+              {
+                "text": "-cc"
+              },
+              {
+                "text": "aaaaaaaaaaaa-"
+              },
+              {
+                "text": "cccccc"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbbbbbbb-"
+              },
+              {
+                "text": "55555"
+              },
+              {
+                "text": "aaaaaaaaaaaaaaa--"
+              },
+              {
+                "text": "cc"
+              },
+              {
+                "text": "aaaaaaaaaaaa-"
+              },
+              {
+                "text": "cccccc"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

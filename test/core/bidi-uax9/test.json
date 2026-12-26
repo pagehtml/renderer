@@ -1,0 +1,89 @@
+{
+  "rule": "bidi-uax9",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "x": 100,
+                "width": 80,
+                "words": [
+                  {
+                    "text": "אב",
+                    "x": 160
+                  },
+                  {
+                    "text": "ab",
+                    "x": 130
+                  },
+                  {
+                    "text": "גד",
+                    "x": 100
+                  }
+                ]
+              },
+              {
+                "x": 20,
+                "width": 50,
+                "words": [
+                  {
+                    "text": "הו",
+                    "x": 20
+                  },
+                  {
+                    "text": "ab",
+                    "x": 50
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "אב",
+                    "x": 100
+                  },
+                  {
+                    "text": "ab",
+                    "x": 130
+                  },
+                  {
+                    "text": "גד",
+                    "x": 160
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "הו",
+                    "x": 160
+                  },
+                  {
+                    "text": "ab",
+                    "x": 130
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

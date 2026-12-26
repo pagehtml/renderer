@@ -1,0 +1,106 @@
+{
+  "rule": "note-place",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 b2",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 40
+              },
+              {
+                "text": "1 x",
+                "note": true,
+                "y": 140
+              },
+              {
+                "text": "2 y",
+                "note": true,
+                "y": 160
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "2 y",
+                "note": true
+              },
+              {
+                "text": "a1 b2"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "1 x",
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a9",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 40
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a9"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

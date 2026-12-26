@@ -1,0 +1,39 @@
+{
+  "rule": "image-tall",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20,
+                "width": 38.25,
+                "height": 153
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "width": 100,
+                "height": 400
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

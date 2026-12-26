@@ -1,0 +1,92 @@
+{
+  "rule": "note-fit",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "g1"
+              },
+              {
+                "text": "h"
+              },
+              {
+                "text": "1 x"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g1"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "h"
+              },
+              {
+                "text": "1 x"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The seventh line ends at 140, and the note with its line takes 36 more."
+    }
+  ]
+}

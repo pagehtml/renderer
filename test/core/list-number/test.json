@@ -1,0 +1,101 @@
+{
+  "rule": "list-number",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "marker": {
+                  "text": "3."
+                }
+              },
+              {
+                "text": "b",
+                "marker": {
+                  "text": "7."
+                }
+              },
+              {
+                "text": "c",
+                "marker": {
+                  "text": "8."
+                }
+              },
+              {
+                "text": "d",
+                "marker": {
+                  "text": "MMMCMXCIX."
+                }
+              },
+              {
+                "text": "e",
+                "marker": {
+                  "text": "4000."
+                }
+              },
+              {
+                "text": "f",
+                "marker": {
+                  "text": "טו."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "marker": {
+                  "text": "1."
+                }
+              },
+              {
+                "text": "b",
+                "marker": {
+                  "text": "7."
+                }
+              },
+              {
+                "text": "c",
+                "marker": {
+                  "text": "3."
+                }
+              },
+              {
+                "text": "d",
+                "marker": {
+                  "text": "MMMCMXCIX."
+                }
+              },
+              {
+                "text": "e",
+                "marker": {
+                  "text": "MMMM."
+                }
+              },
+              {
+                "text": "f",
+                "marker": {
+                  "text": "יה."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

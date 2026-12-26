@@ -1,0 +1,87 @@
+{
+  "rule": "list-unknown",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "text": [
+          "one two",
+          "three",
+          "five"
+        ]
+      },
+      "wrong": {
+        "reported": false,
+        "text": [
+          "one",
+          "five"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "b",
+          "c"
+        ],
+        "hidden": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "c"
+        ],
+        "hidden": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "one two"
+              },
+              {
+                "text": "three"
+              },
+              {
+                "text": "five"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "one"
+              },
+              {
+                "text": "five"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

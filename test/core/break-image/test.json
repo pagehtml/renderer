@@ -1,0 +1,62 @@
+{
+  "rule": "break-image",
+  "roles": [
+    "paginator"
+  ],
+  "level": "may",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "rightIsOneOf": [
+        {
+          "pages": [
+            {
+              "lines": [
+                {},
+                {}
+              ],
+              "images": [
+                {
+                  "x": 20,
+                  "width": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pages": [
+            {
+              "lines": [
+                {}
+              ],
+              "images": [
+                {
+                  "x": 170,
+                  "width": 30
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {}
+            ],
+            "images": [
+              {
+                "x": 150,
+                "width": 30
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The line may end before the image, and need not."
+    }
+  ]
+}

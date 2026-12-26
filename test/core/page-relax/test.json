@@ -1,0 +1,104 @@
+{
+  "rule": "page-relax",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "hhhhhhhhhhhhhhhh"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "iiiiiiiiiiiiiiii"
+              },
+              {
+                "text": "jjjjjjjjjjjjjjjj"
+              },
+              {
+                "text": "kkkkkkkkkkkkkkkk"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "hhhhhhhhhhhhhhhh"
+              },
+              {
+                "text": "iiiiiiiiiiiiiiii"
+              },
+              {
+                "text": "jjjjjjjjjjjjjjjj"
+              },
+              {
+                "text": "kkkkkkkkkkkkkkkk"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "After any of the first seven an avoid is broken, and after the first line of the last only orphans."
+    }
+  ]
+}

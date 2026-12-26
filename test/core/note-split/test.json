@@ -1,0 +1,100 @@
+{
+  "rule": "note-split",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              },
+              {
+                "text": "s"
+              },
+              {
+                "text": "t"
+              },
+              {
+                "text": "u"
+              },
+              {
+                "text": "v"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "w"
+              },
+              {
+                "text": "x"
+              },
+              {
+                "text": "y"
+              },
+              {
+                "text": "z"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              },
+              {
+                "text": "s"
+              },
+              {
+                "text": "t"
+              },
+              {
+                "text": "u"
+              },
+              {
+                "text": "v"
+              },
+              {
+                "text": "w"
+              },
+              {
+                "text": "x"
+              },
+              {
+                "text": "y"
+              },
+              {
+                "text": "z"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Under one line of text there is room for six lines of the note."
+    }
+  ]
+}

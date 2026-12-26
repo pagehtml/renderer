@@ -1,0 +1,53 @@
+{
+  "rule": "line-fill",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaa bbbbb cccc"
+              },
+              {
+                "text": "dd"
+              },
+              {
+                "text": "aaaaa bbbbb"
+              },
+              {
+                "text": "ccccc"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaa bbbbb"
+              },
+              {
+                "text": "cccc dd"
+              },
+              {
+                "text": "aaaaa bbbbb"
+              },
+              {
+                "text": "ccccc"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

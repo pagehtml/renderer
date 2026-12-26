@@ -1,0 +1,69 @@
+{
+  "rule": "image-size",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "width": 40,
+                "height": 20
+              },
+              {
+                "width": 20,
+                "height": 10
+              },
+              {
+                "width": 30,
+                "height": 15
+              },
+              {
+                "width": 10,
+                "height": 5
+              },
+              {
+                "width": 20,
+                "height": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "width": 40,
+                "height": 20
+              },
+              {
+                "width": 20,
+                "height": 20
+              },
+              {
+                "width": 20,
+                "height": 20
+              },
+              {
+                "width": 40,
+                "height": 20
+              },
+              {
+                "width": 40,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

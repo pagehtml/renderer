@@ -1,0 +1,27 @@
+{
+  "rule": "page-background",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "background": "#eeeedd"
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "background": null
+          }
+        ]
+      }
+    }
+  ]
+}

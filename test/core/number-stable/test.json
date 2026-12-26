@@ -1,0 +1,92 @@
+{
+  "rule": "number-stable",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {},
+          {
+            "lines": [
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "IX aaaaaaaaaaaaa"
+              },
+              {
+                "text": "bbbbbbbbbbbbbbbb"
+              },
+              {
+                "text": "cccccccccccccccc"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false,
+        "pages": [
+          {},
+          {
+            "lines": [
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "II aaaaaaaaaaaaa"
+              },
+              {},
+              {}
+            ]
+          }
+        ]
+      },
+      "why": "With II the paragraph has three lines and moves to page 3. With III it has four, is split, and the target is on page 2."
+    }
+  ]
+}

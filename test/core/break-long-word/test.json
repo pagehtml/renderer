@@ -1,0 +1,56 @@
+{
+  "rule": "break-long-word",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "bb",
+                "x": 20,
+                "y": 20,
+                "width": 20
+              },
+              {
+                "text": "aaaaaaaaaaaaaaaaaaaa",
+                "x": 20,
+                "y": 40,
+                "width": 200
+              },
+              {
+                "text": "cc",
+                "x": 20,
+                "y": 60,
+                "width": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "bb"
+              },
+              {
+                "text": "aaaaaaaaaaaaaaaa"
+              },
+              {
+                "text": "aaaa cc"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

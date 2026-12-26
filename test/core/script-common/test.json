@@ -1,0 +1,90 @@
+{
+  "rule": "script-common",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "אב 12.",
+                "x": 20,
+                "y": 20,
+                "width": 45
+              },
+              {
+                "text": "ab 12.",
+                "x": 20,
+                "y": 40,
+                "width": 60
+              },
+              {
+                "text": "12. אב",
+                "x": 20,
+                "y": 60,
+                "width": 45
+              },
+              {
+                "text": "12",
+                "x": 20,
+                "y": 80,
+                "width": 10
+              },
+              {
+                "text": "12",
+                "x": 20,
+                "y": 100,
+                "width": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "אב 12.",
+                "x": 20,
+                "y": 20,
+                "width": 60
+              },
+              {
+                "text": "ab 12.",
+                "x": 20,
+                "y": 40,
+                "width": 60
+              },
+              {
+                "text": "12. אב",
+                "x": 20,
+                "y": 60,
+                "width": 60
+              },
+              {
+                "text": "12",
+                "x": 20,
+                "y": 80,
+                "width": 20
+              },
+              {
+                "text": "12",
+                "x": 20,
+                "y": 100,
+                "width": 20
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In this font digits and full stops are half as wide in Hebrew."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "rule": "line-box",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "ab",
+                "x": 20,
+                "y": 20,
+                "width": 30,
+                "height": 40,
+                "baseline": 46
+              },
+              {
+                "text": "cd",
+                "x": 20,
+                "y": 60,
+                "width": 30,
+                "height": 20,
+                "baseline": 73
+              },
+              {
+                "text": "e",
+                "x": 20,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "ab",
+                "x": 20,
+                "y": 20,
+                "width": 30,
+                "height": 40
+              },
+              {
+                "text": "cd",
+                "x": 20,
+                "y": 60,
+                "width": 30,
+                "height": 40
+              },
+              {
+                "text": "e",
+                "x": 20,
+                "y": 100
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

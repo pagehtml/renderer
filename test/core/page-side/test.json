@@ -1,0 +1,78 @@
+{
+  "rule": "page-side",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "side": "right"
+          },
+          {
+            "side": "left"
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "side": "left"
+          },
+          {
+            "side": "right"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "side": "left"
+          },
+          {
+            "side": "right"
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "side": "right"
+          },
+          {
+            "side": "left"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "side": "left"
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "side": "right"
+          },
+          {
+            "side": "left"
+          }
+        ]
+      }
+    }
+  ]
+}

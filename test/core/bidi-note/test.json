@@ -1,0 +1,125 @@
+{
+  "rule": "bidi-note",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "ab",
+                    "x": 20
+                  },
+                  {
+                    "text": "גד",
+                    "x": 50
+                  },
+                  {
+                    "text": "1",
+                    "x": 80
+                  },
+                  {
+                    "text": "ef",
+                    "x": 100
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "אב",
+                    "x": 160
+                  },
+                  {
+                    "text": "cd",
+                    "x": 130
+                  },
+                  {
+                    "text": "2",
+                    "x": 110
+                  },
+                  {
+                    "text": "הו",
+                    "x": 80
+                  }
+                ]
+              },
+              {
+                "text": "1 x",
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "ab",
+                    "x": 20
+                  },
+                  {
+                    "text": "גד",
+                    "x": 70
+                  },
+                  {
+                    "text": "1",
+                    "x": 50
+                  },
+                  {
+                    "text": "ef",
+                    "x": 100
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "אב",
+                    "x": 160
+                  },
+                  {
+                    "text": "cd",
+                    "x": 110
+                  },
+                  {
+                    "text": "2",
+                    "x": 140
+                  },
+                  {
+                    "text": "הו",
+                    "x": 80
+                  }
+                ]
+              },
+              {
+                "text": "1 x",
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

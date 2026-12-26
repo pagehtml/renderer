@@ -1,0 +1,63 @@
+{
+  "rule": "line-justify",
+  "roles": [
+    "paginator"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "rightIsOneOf": [
+        {
+          "pages": [
+            {
+              "lines": [
+                {
+                  "text": "aaaaa bbb ccccc"
+                },
+                {
+                  "text": "ddddddd eeeee"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pages": [
+            {
+              "lines": [
+                {
+                  "text": "aaaaa bbb"
+                },
+                {
+                  "text": "ccccc ddddddd"
+                },
+                {
+                  "text": "eeeee"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaa"
+              },
+              {
+                "text": "bbb ccccc"
+              },
+              {
+                "text": "ddddddd eeeee"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

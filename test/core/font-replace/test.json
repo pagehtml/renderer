@@ -1,0 +1,49 @@
+{
+  "rule": "font-replace",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 30
+              },
+              {
+                "width": 25
+              },
+              {
+                "width": 30
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 20
+              },
+              {
+                "width": 20
+              },
+              {
+                "width": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

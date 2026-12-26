@@ -1,0 +1,61 @@
+{
+  "rule": "border-width",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 21
+              },
+              {
+                "text": "a",
+                "x": 21
+              },
+              {
+                "text": "a",
+                "x": 21
+              },
+              {
+                "text": "a",
+                "x": 22
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20.3
+              },
+              {
+                "text": "a",
+                "x": 21.9
+              },
+              {
+                "text": "a",
+                "x": 20.67
+              },
+              {
+                "text": "a",
+                "x": 22
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

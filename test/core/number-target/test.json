@@ -1,0 +1,123 @@
+{
+  "rule": "number-target",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "see 2"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "see 9"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "see 9"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "see"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "see 2"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "see 1"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

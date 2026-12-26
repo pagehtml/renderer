@@ -1,0 +1,91 @@
+{
+  "rule": "element-display",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "one"
+              },
+              {
+                "text": "two"
+              },
+              {
+                "text": "three"
+              },
+              {
+                "text": "four five"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "one two three"
+              },
+              {
+                "text": "four five"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "one",
+          "two",
+          "three",
+          "four five"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "onetwothree",
+          "four five"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-3.html",
+      "right": {
+        "text": [
+          "one1",
+          "two"
+        ],
+        "notes": [
+          {
+            "text": "1 x"
+          }
+        ]
+      },
+      "wrong": {
+        "text": [
+          "one1 two"
+        ],
+        "notes": [
+          {
+            "text": "1 x"
+          }
+        ]
+      }
+    }
+  ]
+}

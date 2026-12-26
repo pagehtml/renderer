@@ -1,0 +1,91 @@
+{
+  "rule": "page-short-block",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "gggggggggggggggg"
+              },
+              {
+                "text": "hhhhhhhhhhhhhhhh"
+              },
+              {
+                "text": "iiiiiiiiiiiiiiii"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "gggggggggggggggg"
+              },
+              {
+                "text": "hhhhhhhhhhhhhhhh"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "iiiiiiiiiiiiiiii"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

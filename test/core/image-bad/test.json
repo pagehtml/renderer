@@ -1,0 +1,62 @@
+{
+  "rule": "image-bad",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "rightIsOneOf": [
+        {
+          "reported": true,
+          "text": [
+            "a picture"
+          ]
+        },
+        {
+          "reported": true,
+          "text": [
+            "a"
+          ]
+        }
+      ],
+      "wrong": {
+        "reported": false
+      },
+      "why": "Showing the alt is recommended, and reporting is required."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false
+      }
+    },
+    {
+      "kind": "save",
+      "file": "file-3.html",
+      "edit": {
+        "find": "b",
+        "insert": "c"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    }
+  ]
+}

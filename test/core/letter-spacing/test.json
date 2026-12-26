@@ -1,0 +1,48 @@
+{
+  "rule": "letter-spacing",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 48
+              },
+              {
+                "width": 24
+              },
+              {
+                "width": 24
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 46
+              },
+              {
+                "width": 36
+              },
+              {
+                "width": 12
+              }
+            ]
+          }
+        ]
+      },
+      "why": "After every letter, the last one too. In this font f and i are one letter, unless they are spaced."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "rule": "script-separate",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 30
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 40
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In this font f and i are one letter in Latin, and not in Hebrew."
+    }
+  ]
+}

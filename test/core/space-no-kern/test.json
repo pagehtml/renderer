@@ -1,0 +1,36 @@
+{
+  "rule": "space-no-kern",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 30
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 25
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The font takes 5px off a space before an a."
+    }
+  ]
+}

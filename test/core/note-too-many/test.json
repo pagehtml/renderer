@@ -1,0 +1,139 @@
+{
+  "rule": "note-too-many",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a12"
+              },
+              {
+                "text": "k",
+                "note": true
+              },
+              {
+                "text": "l",
+                "note": true
+              },
+              {
+                "text": "m",
+                "note": true
+              },
+              {
+                "text": "n",
+                "note": true
+              },
+              {
+                "text": "o",
+                "note": true
+              },
+              {
+                "text": "p",
+                "note": true
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b3"
+              },
+              {
+                "text": "q",
+                "note": true
+              },
+              {
+                "text": "r",
+                "note": true
+              },
+              {
+                "text": "s",
+                "note": true
+              },
+              {
+                "text": "t",
+                "note": true
+              },
+              {
+                "text": "u",
+                "note": true
+              },
+              {
+                "text": "A",
+                "note": true
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "v",
+                "note": true
+              },
+              {
+                "text": "w",
+                "note": true
+              },
+              {
+                "text": "x",
+                "note": true
+              },
+              {
+                "text": "y",
+                "note": true
+              },
+              {
+                "text": "z",
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a12"
+              },
+              {
+                "text": "b3"
+              },
+              {
+                "text": "k",
+                "note": true
+              },
+              {
+                "text": "l",
+                "note": true
+              },
+              {
+                "text": "s",
+                "note": true
+              },
+              {
+                "text": "t",
+                "note": true
+              },
+              {
+                "text": "A",
+                "note": true
+              }
+            ]
+          },
+          {},
+          {}
+        ]
+      }
+    }
+  ]
+}

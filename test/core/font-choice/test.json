@@ -1,0 +1,66 @@
+{
+  "rule": "font-choice",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aB",
+                "x": 20,
+                "y": 20,
+                "width": 15
+              },
+              {
+                "text": "a",
+                "x": 20,
+                "y": 40,
+                "width": 10
+              },
+              {
+                "text": "a",
+                "x": 20,
+                "y": 60,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aB",
+                "x": 20,
+                "y": 20,
+                "width": 10
+              },
+              {
+                "text": "a",
+                "x": 20,
+                "y": 40,
+                "width": 5
+              },
+              {
+                "text": "a",
+                "x": 20,
+                "y": 60,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "why": "For 600, the weight 500 is nearer than 900. CSS would take 900."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "rule": "table-auto",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "cells": [
+              {
+                "x": 20,
+                "width": 20
+              },
+              {
+                "x": 40,
+                "width": 50
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "cells": [
+              {
+                "x": 20,
+                "width": 80
+              },
+              {
+                "x": 100,
+                "width": 80
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "cells": [
+              {
+                "x": 20,
+                "width": 65
+              },
+              {
+                "x": 85,
+                "width": 95
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "cells": [
+              {
+                "x": 20,
+                "width": 80
+              },
+              {
+                "x": 100,
+                "width": 80
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The largest widths are 110 and 170, the smallest 20 and 20. The 120 that are left are shared as 90 to 150."
+    }
+  ]
+}

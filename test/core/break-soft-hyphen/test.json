@@ -1,0 +1,67 @@
+{
+  "rule": "break-soft-hyphen",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa bbbbbbbb",
+                "x": 20,
+                "y": 20,
+                "width": 140,
+                "hyphen": true
+              },
+              {
+                "text": "cccccc",
+                "x": 20,
+                "y": 40,
+                "width": 60
+              },
+              {
+                "text": "dd",
+                "x": 20,
+                "y": 60,
+                "width": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa bbbbbbbb-",
+                "x": 20,
+                "y": 20,
+                "width": 140
+              },
+              {
+                "text": "cccccc",
+                "x": 20,
+                "y": 40,
+                "width": 60
+              },
+              {
+                "text": "dd",
+                "x": 20,
+                "y": 60,
+                "width": 20
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The hyphen is drawn and is not text."
+    }
+  ]
+}

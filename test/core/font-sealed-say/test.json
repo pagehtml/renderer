@@ -1,0 +1,29 @@
+{
+  "rule": "font-sealed-say",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "sealed": false
+      },
+      "wrong": {
+        "sealed": true
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "sealed": true
+      },
+      "wrong": {
+        "sealed": false
+      }
+    }
+  ]
+}

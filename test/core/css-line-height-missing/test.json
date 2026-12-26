@@ -1,0 +1,57 @@
+{
+  "rule": "css-line-height-missing",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "width": 10,
+                "height": 12
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 32,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "width": 10,
+                "height": 10
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 30,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

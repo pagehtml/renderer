@@ -1,0 +1,113 @@
+{
+  "rule": "page-margins",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "i",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "j",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "i",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "j",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

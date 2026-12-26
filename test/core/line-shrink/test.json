@@ -1,0 +1,42 @@
+{
+  "rule": "line-shrink",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbb ccc ddd"
+              },
+              {
+                "text": "eee fff"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbb ccc ddd eee"
+              },
+              {
+                "text": "fff"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "With one more word every space would be a quarter of its width."
+    }
+  ]
+}

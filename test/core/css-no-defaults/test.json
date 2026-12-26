@@ -1,0 +1,54 @@
+{
+  "rule": "css-no-defaults",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa bbbbbb",
+                "x": 20,
+                "y": 20,
+                "width": 140
+              },
+              {
+                "text": "cccccc ddd",
+                "x": 20,
+                "y": 40,
+                "width": 100
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa bbbbbb",
+                "x": 20,
+                "y": 20,
+                "width": 160
+              },
+              {
+                "text": "cccccc ddd",
+                "x": 20,
+                "y": 40,
+                "width": 100
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Nothing in the file asks for justified text, so nothing is."
+    }
+  ]
+}

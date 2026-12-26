@@ -1,0 +1,61 @@
+{
+  "rule": "page-forced",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": []
+          },
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          },
+          {
+            "lines": []
+          },
+          {
+            "lines": [
+              {
+                "text": "c"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

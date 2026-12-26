@@ -1,0 +1,98 @@
+{
+  "rule": "list-marker",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 60,
+                "y": 20,
+                "width": 10,
+                "marker": {
+                  "text": "1.",
+                  "x": 30,
+                  "width": 20
+                }
+              },
+              {
+                "text": "b",
+                "x": 60,
+                "y": 40,
+                "width": 10,
+                "marker": {
+                  "text": "•",
+                  "x": 40,
+                  "width": 10
+                }
+              },
+              {
+                "text": "c",
+                "x": 90,
+                "y": 60,
+                "width": 10,
+                "marker": {
+                  "text": "1.",
+                  "x": 60,
+                  "width": 20
+                }
+              },
+              {
+                "text": "ד",
+                "x": 130,
+                "y": 80,
+                "width": 10,
+                "marker": {
+                  "x": 150,
+                  "width": 20
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 60,
+                "y": 20,
+                "width": 10,
+                "marker": {
+                  "text": "1",
+                  "x": 40,
+                  "width": 10
+                }
+              },
+              {
+                "text": "b",
+                "x": 60,
+                "y": 40
+              },
+              {
+                "text": "c",
+                "x": 60,
+                "y": 60
+              },
+              {
+                "text": "ד",
+                "x": 130,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

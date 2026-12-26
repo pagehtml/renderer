@@ -1,0 +1,63 @@
+{
+  "rule": "font-synthesis",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aa",
+                    "width": 20,
+                    "slanted": true
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "bb",
+                    "width": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aa",
+                    "width": 20,
+                    "slanted": false
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "bb",
+                    "width": 22
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

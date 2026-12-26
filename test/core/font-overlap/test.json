@@ -1,0 +1,41 @@
+{
+  "rule": "font-overlap",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 15
+              },
+              {
+                "width": 15
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 20
+              },
+              {
+                "width": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

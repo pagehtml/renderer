@@ -1,0 +1,65 @@
+{
+  "rule": "font-formats",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa",
+                "x": 20,
+                "y": 20,
+                "width": 20
+              },
+              {
+                "text": "bb",
+                "x": 20,
+                "y": 40,
+                "width": 10
+              },
+              {
+                "text": "cc",
+                "x": 20,
+                "y": 60,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa",
+                "x": 20,
+                "y": 20,
+                "width": 20
+              },
+              {
+                "text": "bb",
+                "x": 20,
+                "y": 40,
+                "width": 20
+              },
+              {
+                "text": "cc",
+                "x": 20,
+                "y": 60,
+                "width": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

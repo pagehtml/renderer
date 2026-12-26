@@ -1,0 +1,237 @@
+{
+  "rule": "note-carried",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "f"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              },
+              {
+                "text": "o"
+              },
+              {
+                "text": "p"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "g"
+              },
+              {
+                "text": "s"
+              },
+              {
+                "text": "t"
+              },
+              {
+                "text": "u"
+              },
+              {
+                "text": "v"
+              },
+              {
+                "text": "w"
+              },
+              {
+                "text": "x"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "h"
+              },
+              {
+                "text": "y"
+              },
+              {
+                "text": "z"
+              },
+              {
+                "text": "K"
+              },
+              {
+                "text": "L"
+              },
+              {
+                "text": "M"
+              },
+              {
+                "text": "N"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "h"
+              },
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "o"
+              },
+              {
+                "text": "p"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              },
+              {
+                "text": "s"
+              },
+              {
+                "text": "t"
+              },
+              {
+                "text": "u"
+              },
+              {
+                "text": "v"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "w"
+              },
+              {
+                "text": "x"
+              },
+              {
+                "text": "y"
+              },
+              {
+                "text": "z"
+              },
+              {
+                "text": "K"
+              },
+              {
+                "text": "L"
+              },
+              {
+                "text": "M"
+              },
+              {
+                "text": "N"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "rule": "css-first-sheet",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "width": 11.7
+              },
+              {
+                "text": "b",
+                "x": 20
+              },
+              {
+                "text": "c",
+                "x": 60,
+                "width": 10,
+                "marker": {
+                  "text": "•"
+                }
+              },
+              {
+                "text": "d",
+                "x": 100,
+                "width": 10,
+                "marker": {
+                  "text": "•"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "width": 10
+              },
+              {
+                "text": "b",
+                "x": 20
+              },
+              {
+                "text": "c",
+                "x": 60,
+                "width": 10,
+                "marker": {
+                  "text": "•"
+                }
+              },
+              {
+                "text": "d",
+                "x": 100,
+                "width": 10,
+                "marker": {
+                  "text": "◦"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 28,
+                "y": 28
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In the style sheet of HTML the body has margins of 8px."
+    }
+  ]
+}

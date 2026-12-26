@@ -1,0 +1,109 @@
+{
+  "rule": "css-cascade",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa",
+                "x": 80,
+                "y": 20
+              },
+              {
+                "text": "bbbb",
+                "x": 140,
+                "y": 40
+              },
+              {
+                "text": "cccc",
+                "x": 20,
+                "y": 60
+              },
+              {
+                "text": "dddd",
+                "x": 80,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "bbbb",
+                "x": 20,
+                "y": 40
+              },
+              {
+                "text": "cccc",
+                "x": 20,
+                "y": 60
+              },
+              {
+                "text": "dddd",
+                "x": 20,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "b",
+          "c"
+        ],
+        "hidden": [
+          "a",
+          "d"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "b",
+          "c",
+          "d"
+        ],
+        "hidden": [
+          "a"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-3.html",
+      "right": {
+        "text": [
+          "a",
+          "b"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "b"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "rule": "bidi-align",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "אב",
+                "x": 160
+              },
+              {
+                "text": "גד",
+                "x": 20
+              },
+              {
+                "text": "הו",
+                "x": 20
+              },
+              {
+                "text": "ab",
+                "x": 160
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "אב",
+                "x": 20
+              },
+              {
+                "text": "גד",
+                "x": 160
+              },
+              {
+                "text": "הו",
+                "x": 20
+              },
+              {
+                "text": "ab",
+                "x": 160
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

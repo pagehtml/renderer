@@ -1,0 +1,60 @@
+{
+  "rule": "note-area",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "note": true,
+                "y": 160
+              }
+            ],
+            "noteLine": {
+              "x": 20,
+              "y": 154,
+              "width": 53.33,
+              "height": 0.67
+            }
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "note": true,
+                "y": 160
+              }
+            ],
+            "noteLine": {
+              "x": 20,
+              "y": 160,
+              "width": 160
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

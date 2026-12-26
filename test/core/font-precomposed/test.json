@@ -1,0 +1,38 @@
+{
+  "rule": "font-precomposed",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 15
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The font has no caron, and has S with one."
+    }
+  ]
+}

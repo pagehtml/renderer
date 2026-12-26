@@ -1,0 +1,61 @@
+{
+  "rule": "table-borders-separate",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "cells": [
+              {
+                "x": 20,
+                "y": 20,
+                "width": 16,
+                "height": 26
+              },
+              {
+                "x": 36,
+                "y": 20,
+                "width": 16,
+                "height": 26
+              }
+            ],
+            "lines": [
+              {
+                "text": "a",
+                "x": 23,
+                "y": 23
+              },
+              {
+                "text": "b",
+                "x": 39,
+                "y": 23
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "cells": [
+              {
+                "x": 20,
+                "width": 10
+              },
+              {
+                "x": 30,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
