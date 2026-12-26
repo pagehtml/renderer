@@ -4,5 +4,5 @@
     "strict": true, "skipLibCheck": true, "noEmit": true, "resolveJsonModule": true,
     "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["node"]
   },
-  "exclude": ["node_modules", "renderer/dist"]
+  "exclude": ["node_modules", "renderer/dist", "topdf/dist"]
 }

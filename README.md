@@ -1,14 +1,19 @@
 # The PageHTML renderer
 
-Makes the pages of a [PageHTML](https://pagehtml.org) file: breaks its lines, lays out its pages with their footnotes, columns and tables, in Hebrew, Arabic, English and other scripts, and shows them in a browser. By Yechiel Ben David.
+Makes the pages of a [PageHTML](https://pagehtml.org) file: breaks its lines, lays out its pages with their footnotes, columns and tables, in Hebrew, Arabic, English and other scripts, and shows them in a browser or writes them as a PDF. By Yechiel Ben David.
 
-**To use it,** see [renderer/](renderer/README.md): `npm install @pagehtml/renderer`.
+**To use it:**
+
+- [renderer/](renderer/README.md), to show pages, or to know where every line stands: `npm install @pagehtml/renderer`
+- [topdf/](topdf/README.md), to make a PDF: `npm install @pagehtml/pdf`
 
 | Folder | What is in it |
 |---|---|
-| [renderer/](renderer/README.md) | The package: its few names, its command, and its build |
+| [renderer/](renderer/README.md) | The package `@pagehtml/renderer`: its few names, its command, and its build |
+| [topdf/](topdf/README.md) | The package `@pagehtml/pdf`, in the same way |
 | `layout/` | The engine. From the document to numbers: fonts, line breaking, pages. It draws nothing, and runs without a browser |
 | `render/` | Draws in a browser what the engine computed, and the window in which a file is read |
+| `pdf/` | Writes the PDF of what the engine computed: the file itself, its fonts, pictures and links. In `pdf/src/print`, what a printing house asks for |
 | `document/` | Reading a file into a model. The same source as in [pagehtml/pagehtml](https://github.com/pagehtml/pagehtml/tree/main/js) |
 | `test/` | The tests of the standard that ask for pages, and what runs them |
 
@@ -17,11 +22,11 @@ npm ci
 npm test
 ```
 
-This builds the package into `renderer/dist`, checks the types, and runs the tests.
+This builds the packages into `renderer/dist` and `topdf/dist`, checks the types, and runs the tests.
 
 ## Where to start reading
 
-`layout/src/layout.ts` makes the pages. It takes lines from `linebreak.ts`, which breaks a paragraph as a whole, by the way of Knuth and Plass. `shape.ts` measures with HarfBuzz. `render/src/line.ts` draws a line so that every browser gives it the width that was computed.
+`layout/src/layout.ts` makes the pages. It takes lines from `linebreak.ts`, which breaks a paragraph as a whole, by the way of Knuth and Plass. `shape.ts` measures with HarfBuzz. `render/src/line.ts` draws a line so that every browser gives it the width that was computed. `pdf/src/pdf.ts` writes the same line into a PDF, and measures nothing again.
 
 ## The standard is not this program
 

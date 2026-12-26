@@ -254,6 +254,12 @@ export function* readTreeSteps(top: HtmlNode, extraCss: string[] = [], part?: Pa
   /** The `break-inside: avoid` element the walk is in, by number. */
   let avoidGroup: number | undefined;
   let groups = 0;
+  /** An element that starts: whether it is the outermost with `break-inside: avoid`, whose group is then open. */
+  const opened = (c: Computed): boolean => {
+    if (avoidGroup !== undefined || (c.breakInside !== 'avoid' && c.breakInside !== 'avoid-page')) return false;
+    avoidGroup = ++groups;
+    return true;
+  };
   /** A forced break before the next block: a side wins over `page`; of two sides, the later. */
   let pendingBreak: 'page' | 'left' | 'right' | undefined;
   /** A column break before the next block. */
@@ -732,6 +738,7 @@ export function* readTreeSteps(top: HtmlNode, extraCss: string[] = [], part?: Pa
     pendingTops.push(c.marginTop);
     forcedBreak(c.breakBefore);
     if (el.attrs.id) pendingAnchors.push(el.attrs.id);
+    const opensAvoid = !currentCell && opened(c);
     // Its caption stands in the table's box (CSS 2.1 §17.4.1): it does not collapse with what is around the table.
     const caption = el.children.find((x): x is Element => typeof x !== 'string' && x.tag === 'caption' && cascade.compute(x, c).display !== 'none'), said = caption && cascade.compute(caption, c);
     if (caption && beside) bump('caption on a table that floats (it stands in the text)');
@@ -751,6 +758,7 @@ export function* readTreeSteps(top: HtmlNode, extraCss: string[] = [], part?: Pa
       insetLeft: insets.left + c.marginLeft, insetRight: insets.right + c.marginRight,
       rows: 0, cols: 0, headRows: 0, cells: [], marginBefore: collapse(pendingMargins), marginAfter: c.marginBottom,
     };
+    if (avoidGroup !== undefined && !currentCell) table.whole = true;
     if (beside && floats(c)) Object.assign(table, floating(c, around.pendingMargins), { insetLeft: insets.left, insetRight: insets.right });
     else if (c.marginLeftPct || c.marginRightPct) bump('a margin in percent on a table that does not float (not in the format)');
     if (c.tableFit) table.fit = c.tableFit;
@@ -855,6 +863,7 @@ export function* readTreeSteps(top: HtmlNode, extraCss: string[] = [], part?: Pa
       yield* captioned('bottom');
       if (!beside) pendingMargins = [collapse(pendingMargins) + c.marginBottom];
     }
+    if (opensAvoid) avoidGroup = undefined;
     forcedBreak(c.breakAfter);
   }
 
@@ -873,8 +882,7 @@ export function* readTreeSteps(top: HtmlNode, extraCss: string[] = [], part?: Pa
     if (c.rise || c.outline) c = { ...c, rise: 0, outline: undefined };
     pendingMargins.push(c.marginTop);
     pendingTops.push(c.marginTop);
-    const opensAvoid = avoidGroup === undefined && (c.breakInside === 'avoid' || c.breakInside === 'avoid-page');
-    if (opensAvoid) avoidGroup = ++groups;
+    const opensAvoid = opened(c);
     forcedBreak(c.breakBefore);
     if (el.attrs.id && el.tag !== 'body' && el.tag !== 'html') pendingAnchors.push(el.attrs.id);
     // Columns: the element's blocks go in its columns. Its margins

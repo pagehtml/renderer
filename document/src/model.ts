@@ -497,6 +497,8 @@ export interface TablePos {
   rowMin?: number[];
   /** The rows a page may cut (`break-inside: auto` on `tr`): the others stand whole, but for one higher than a page. */
   rowCut?: boolean[];
+  /** `break-inside: avoid` on the table, or around it: its blocks then have one `breakInsideAvoid`, that of the outermost such element. */
+  whole?: true;
   /** A forced break before the table (as a block's). */
   breakBefore?: 'page' | 'left' | 'right';
   /** It stands on its side, on pages of its own (`writing-mode`): 90, its lines go down and its first row is at the right; 270, they go up. Its lengths are as those of a table that stands straight. */

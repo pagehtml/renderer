@@ -49,7 +49,7 @@ In a browser, fonts that are packed as WOFF2 need a Brotli decoder, which you gi
 
 ## What it does not do
 
-- It makes no PDF, and does not print. A browser that prints a file with the renderer in it prints only the page that is on the screen.
+- It makes no PDF: for that there is [@pagehtml/pdf](https://www.npmjs.com/package/@pagehtml/pdf). It does not print either. A browser that prints a file with the renderer in it prints only the page that is on the screen.
 - It edits nothing. To read or change a file, use [@pagehtml/document](https://www.npmjs.com/package/@pagehtml/document).
 - It is one way to lay out PageHTML. The standard leaves some choices open, such as which of two good places to break a line, so another program may differ there and still be right.
 

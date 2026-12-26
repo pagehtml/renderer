@@ -37,6 +37,10 @@ export interface AppFace extends EmbeddedFont {
   embeddable: boolean;
   /** It may be in a PDF all the same (preview and print). */
   printable?: boolean;
+  /** It came inside the document, which may be the only place that has it. */
+  carried?: true;
+  /** It says no, and whoever writes said they have a licence to pass it on. */
+  licensed?: true;
   /** The version its file says, and what tells that file from another of the same name. */
   version?: string;
   mark?: string;
@@ -221,15 +225,15 @@ export function chooseFonts(doc: Doc, src: FontSource, own: EmbeddedFont[] = [],
   const idOf = (f: AppFace) => ids.get(f) ?? ids.set(f, ids.size).get(f)!;
   const substituted = new Map<string, string | null>();
   /**
-   * A family that may not be embedded: free families stand for it, in the order the app
-   * gives them, each for the characters the ones before it do not cover (Hebrew in one,
+   * A family that may not be embedded: free families stand for it, first those that the text
+   * itself names after it, and then in the order the app gives them, each for the characters the ones before it do not cover (Hebrew in one,
    * Latin in another). What none covers is reported.
    */
-  const standIn = (family: string, chars: Set<number>, weight: number, italic: boolean): AppFace[] => {
+  const standIn = (family: string, chars: Set<number>, weight: number, italic: boolean, after: string[]): AppFace[] => {
     const out: AppFace[] = [];
     let left = [...chars];
     const used: string[] = [];
-    for (const sub of src.substitutes) {
+    for (const sub of new Set([...after, ...src.substitutes])) {
       if (!left.length) break;
       const faces = picked(facesOf(sub), weight, italic).filter(may);
       const covered = left.filter((cp) => faces.some((f) => inRange(rangesOf(f.unicodeRange), cp) && f.covers(cp)));
@@ -279,7 +283,7 @@ export function chooseFonts(doc: Doc, src: FontSource, own: EmbeddedFont[] = [],
       if (!here.size) continue;
       for (const cp of here) missing.delete(cp);
       let use = faces;
-      if (faces.some((f) => !may(f))) { use = standIn(family, here, style.fontWeight, italic); stoodFor = true; }
+      if (faces.some((f) => !may(f))) { use = standIn(family, here, style.fontWeight, italic, own1.slice(at + 1).filter((f) => !ownFamilies.has(f.toLowerCase()))); stoodFor = true; }
       for (const f of use) {
         const rs = rangesOf(f.unicodeRange);
         const keep = [...here].filter((cp) => inRange(rs, cp));

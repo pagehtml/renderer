@@ -160,18 +160,37 @@ export class PageView {
   get scale(): number { return this.lens.scale; }
   /** Facing pages stand side by side, as in an open book. Comments beside the pages leave no room for it. */
   get pairs(): boolean { return this.lens.pairs && !this.cards; }
-  /** Another size, or pairs: what was at the top of the screen stays there. */
-  look(lens: { scale?: number; pairs?: boolean }) {
+  /** Another size, or pairs. What was at the top of the screen stays there; with `at`, a place on the screen, what is under it. */
+  look(lens: { scale?: number; pairs?: boolean }, at?: { x: number; y: number }) {
     const next = { ...this.lens, ...lens };
     if (next.scale === this.lens.scale && next.pairs === this.lens.pairs) return;
+    // A gesture is many looks at one place: a part of a pixel that a scroll drops at each would add up.
+    const kept = this.held, same = at && kept && kept.at.x === at.x && kept.at.y === at.y && kept.el.isConnected && kept.top === this.scroller.scrollTop && kept.left === this.scroller.scrollLeft;
+    const held = at && (same ? kept : this.under(at));
     const k = Math.max(0, Math.min(this.layout.pages.length - 1, this.pageUnder(this.scroller.scrollTop + this.gap))), into = (this.scroller.scrollTop - this.pageTop(k)) / this.scale;
+    const turned = next.pairs !== this.lens.pairs;
     this.lens = next;
-    for (const el of this.drawn.values()) el.remove();
-    this.drawn.clear();
+    if (turned) { for (const el of this.drawn.values()) el.remove(); this.drawn.clear(); }
     this.resize();
-    this.scroller.scrollTop = this.pageTop(k) + into * this.scale;
+    // The same pages at another size are not made again: a gesture changes it at every frame.
+    for (const [j, el] of this.drawn) this.stand(j, el);
+    this.scroller.scrollTop = held ? this.scroller.scrollTop + this.off(held).y : this.pageTop(k) + into * this.scale;
+    if (held) this.scroller.scrollLeft += this.off(held).x;
+    this.held = held && { ...held, top: this.scroller.scrollTop, left: this.scroller.scrollLeft };
     this.update();
   }
+  private held?: { el: HTMLElement; x: number; y: number; at: { x: number; y: number }; top: number; left: number };
+  /** The page at this place of the screen, or the nearest, and where in it, in its own units. */
+  private under({ x, y }: { x: number; y: number }) {
+    let best: { el: HTMLElement; x: number; y: number; at: { x: number; y: number } } | undefined, near = Infinity;
+    for (const el of this.drawn.values()) {
+      const r = el.getBoundingClientRect(), far = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+      if (far < near) { near = far; best = { el, x: (x - r.left) / this.scale, y: (y - r.top) / this.scale, at: { x, y } }; }
+    }
+    return best;
+  }
+  /** How far it is now from where it was. */
+  private off(h: { el: HTMLElement; x: number; y: number; at: { x: number; y: number } }) { const r = h.el.getBoundingClientRect(); return { x: r.left + h.x * this.scale - h.at.x, y: r.top + h.y * this.scale - h.at.y }; }
   /** The scale at which the pages, or a pair of them, fill a width. */
   fit(width: number): number { return width / (this.widest * (this.pairs ? 2 : 1) + this.room); }
   /** The first of the pages that stand beside page k: of a pair, the first page is alone. */
@@ -250,17 +269,12 @@ export class PageView {
   /** Draw the pages in sight and their neighbours; take away the others. */
   update() {
     const [a, b] = this.inSight();
-    const from = Math.max(0, a - this.overscan), to = Math.min(this.layout.pages.length, b + this.overscan * (this.pairs ? 2 : 1)), { scale, pairs } = this;
+    const from = Math.max(0, a - this.overscan), to = Math.min(this.layout.pages.length, b + this.overscan * (this.pairs ? 2 : 1));
     for (const [k, el] of this.drawn) if (k < from || k >= to) { el.remove(); this.drawn.delete(k); }
     for (let k = from; k < to; k++) {
       if (this.drawn.has(k)) continue;
       const el = drawPage(this.layout, this.geo, this.heads, k);
-      el.style.position = 'absolute';
-      el.style.top = `${this.pageTop(k)}px`;
-      // Of a pair, each touches the fold.
-      const free = this.widest - (this.tops ? this.heads.size(k).width : this.widest);
-      el.style.left = `${((this.cards?.side === 'left' ? this.room : 0) + (pairs ? (this.layout.isRight(k) ? this.widest : free) : free / 2)) * scale}px`;
-      if (scale !== 1) { el.style.transform = `scale(${scale})`; el.style.transformOrigin = '0 0'; }
+      this.stand(k, el);
       if (this.pageName) this.readable(k, el);
       if (this.cards) this.beside(k, el);
       // In the order of the document: a page above the ones drawn goes before them.
@@ -269,6 +283,18 @@ export class PageView {
       this.drawn.set(k, el);
       this.onDraw?.(k, el);
     }
+  }
+
+  /** Where page k stands, and its size. */
+  private stand(k: number, el: HTMLElement) {
+    const { scale, pairs } = this;
+    el.style.position = 'absolute';
+    el.style.top = `${this.pageTop(k)}px`;
+    // Of a pair, each touches the fold.
+    const free = this.widest - (this.tops ? this.heads.size(k).width : this.widest);
+    el.style.left = `${((this.cards?.side === 'left' ? this.room : 0) + (pairs ? (this.layout.isRight(k) ? this.widest : free) : free / 2)) * scale}px`;
+    el.style.transform = scale !== 1 ? `scale(${scale})` : '';
+    el.style.transformOrigin = scale !== 1 ? '0 0' : '';
   }
 
   private beside(k: number, el: HTMLElement) {
@@ -318,6 +344,13 @@ export class PageView {
   /** Scroll so that page k is at the top. */
   goTo(k: number) {
     this.scroller.scrollTop = this.pageTop(Math.max(0, Math.min(k, this.layout.pages.length - 1))) - this.gap;
+    this.update();
+  }
+
+  /** Page k is brought in sight, when it is not. */
+  show(k: number) {
+    const s = this.scroller, top = this.pageTop(k), end = top + this.heads.size(k).height * this.scale + this.gap;
+    if (top - this.gap < s.scrollTop) s.scrollTop = top - this.gap; else if (end > s.scrollTop + s.clientHeight) s.scrollTop = end - s.clientHeight;
     this.update();
   }
 

@@ -33,7 +33,9 @@ const RULES: [RegExp, string, Level?][] = [
   [/^page reference|^a page reference/, 'number-reference'],
   [/^footnote without an id/, 'note-element'],
   [/^footnote call to a missing|^a call with no/, 'note-call'], [/^footnote without a call|^a call that does not/, 'note-call', 'advice'], [/^footnote call inside/, 'note-place', 'advice'],
-  [/^characters no font/, 'font-coverage'], [/^text in .* with no font/, 'font-coverage'], [/may not be embedded$/, 'font-permission'], [/^font .* does not say/, 'font-permission-unknown'],
+  [/^characters no font/, 'font-coverage'], [/^text in .* with no font/, 'font-coverage'], 
+  // Whether whoever made the file has a licence of their own is not in the file.
+  [/may not be embedded$/, 'font-permission', 'advice'], [/^font .* does not say/, 'font-permission-unknown', 'advice'],
   [/^table-layout: fixed without/, 'table-auto', 'advice'], [/^an item with nothing/, 'space-empty', 'advice'],
   [/^(width|height|max-width|max-height|table-layout|border|border-spacing|border-collapse|background-color|vertical-align: \w+|unicode-bidi) on |^height on a row|^width on a table|^border or background/, 'css-place'],
   // Of the modules.

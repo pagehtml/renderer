@@ -1,0 +1,16 @@
+{
+  "name": "@pagehtml/pdf",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Makes a PDF of a PageHTML file, with its pages, footnotes, bookmarks and links, and with no browser",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "bidi-js": "^1.1.0",
+    "fflate": "^0.8.2",
+    "harfbuzzjs": "^1.6.4",
+    "jpeg-js": "0.4.4",
+    "linebreak": "^2.2.0",
+    "parse5": "^8.1.1"
+  }
+}

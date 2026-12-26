@@ -2654,6 +2654,8 @@ export class Layout {
       places.push({ level, next, count: slices.length, to: slices.length ? slices[slices.length - 1].to : 0, notes: items.length, y: bodyBottom });
     let bodyBottom = 0;
     let prev: BlockStyle | null = null;
+    /** A break between the block before and one of this `break-inside: avoid` breaks an `avoid`. */
+    const held = (group: number | undefined) => !!prev?.keepWithNext || (group !== undefined && group === prev?.breakInsideAvoid);
     let lastBody = -1;
     const finish = (next: [number, number] | null, notesTo: number, bottom: number, level = 0) => {
       for (const d of deeps) if (d.n < slices.length || (d.n === slices.length && d.n > 0 && d.l < slices[d.n - 1].to)) bottom = Math.max(bottom, d.bottom);
@@ -2671,6 +2673,17 @@ export class Layout {
       const end = lastBody >= 0 ? lastBody : fromBlock;
       if (queue.length) return { page, floats, bottom, later, next: { block: end, line: this.endLine(end), notes: queue }, level };
       return { page, floats, bottom, later, next: null, level };
+    };
+    /** The page ends at the best place before what does not fit: of those that break the fewest rules (no more than `most`), the last. The cells of a table that the break takes off the page go too. */
+    const retreat = (most = 2) => {
+      let best: Place | null = null;
+      for (const p of places) if (p.level <= most && (!best || p.level <= best.level)) best = p;
+      if (!best) return null;
+      const { count, to, next, notes, y: at, level } = best;
+      if (page.cells) { page.cells = page.cells.filter((_, k) => cellAt[k] <= count); if (!page.cells.length) delete page.cells; }
+      slices.length = count;
+      if (count) slices[count - 1].to = to;
+      return finish(next, notes, at, level);
     };
     /** A box that waits for the first line beside it, to stand with it (`--pagehtml-opening-align: top`). */
     let opens = null as { slices: Slice[]; cells: CellPiece[]; bottom: number } | null;
@@ -2779,13 +2792,15 @@ export class Layout {
         const list = box.blocks;
         const lastI = list[list.length - 1];
         const groups = this.tables.groups(T);
+        /** The `break-inside: avoid` it is, or is in. */
+        const avoid = T.whole ? this.style(list[0]).breakInsideAvoid : undefined;
         const goingOn = i === fromBlock && (i !== list[0] || fromLine > 0);
         // After its end: only the notes of the page before were left (finish).
         if (goingOn && i === lastI && this.ended(i, fromLine)) { lastBody = lastI; continue; }
         // A table that floats: out of the way of the text, which goes on beside it. One higher than the page stands in the text.
         if (T.float && !goingOn && T.marginBefore + box.height + T.marginAfter <= H) {
           if (slices.length && T.breakBefore) return finish([i, 0], items.length, bodyBottom);
-          if (slices.length) snap(prev?.keepWithNext ? 2 : 0, [i, 0]);
+          if (slices.length) snap(held(avoid) ? 2 : 0, [i, 0]);
           const { left, right, width } = this.tables.floatRoom(T), p = flow.place(T.float, width, T.marginBefore + box.height + T.marginAfter, seenOf(T, width), y + (slices.length || i <= this.boxesOn().first || opts.keepTop ? T.above ?? 0 : 0), left, right);
           const frag = this.tables.fragment(T, 0, undefined, Infinity, Infinity, true)!, top = p.y + T.marginBefore;
           const saved = { n: items.length, whole, lastMin };
@@ -2822,7 +2837,7 @@ export class Layout {
         if (!slices.length) top = goingOn ? 0 : i <= this.boxesOn().first || T.breakBefore || opts.keepTop ? T.marginBefore : 0;
         else {
           if (T.breakBefore || (inColumn && this.style(list[0]).columnBreak)) return finish([i, 0], items.length, bodyBottom);
-          snap(prev!.keepWithNext ? 2 : 0, [i, 0]);
+          snap(held(avoid) ? 2 : 0, [i, 0]);
           top = y - prev!.marginAfter + Math.max(T.marginBefore, prev!.marginAfter);
         }
         const pageTop = !slices.length;
@@ -2845,17 +2860,13 @@ export class Layout {
         }
         if (!frag) {
           // Nothing of the table fits under what stands here: the best place before it.
-          let best: Place | null = null;
-          for (const p of places) if (!best || p.level <= best.level) best = p;
-          if (best) {
-            // The cells of an earlier table that the break takes off the page go too.
-            if (page.cells) { page.cells = page.cells.filter((_, k) => cellAt[k] <= best!.count); if (!page.cells.length) delete page.cells; }
-            slices.length = best.count;
-            if (best.count) slices[best.count - 1].to = best.to;
-            return finish(best.next, best.notes, best.y, best.level);
-          }
+          const back = retreat();
+          if (back) return back;
           return finish([i, 0], saved.n, bodyBottom, 2);
         }
+        // One that is to stay whole does not end here, nor any under its head alone: a place before it that breaks no `avoid` is better.
+        const cutsAvoid = !!frag.next && (avoid !== undefined || (!goingOn && !pageTop && this.tables.headAlone(T, frag, H)));
+        if (cutsAvoid) { const back = retreat(1); if (back) return back; }
         // Lines of one block that follow each other go in one slice.
         for (const part of frag.parts) {
           const last = slices[slices.length - 1];
@@ -2871,11 +2882,11 @@ export class Layout {
         if (frag.next) {
           lastBody = lastI;
           const g = groups[frag.next.group];
-          return finish([g.first, frag.next.cut === undefined ? 0 : 1 + Math.round(frag.next.cut * TABLE_CUT)], items.length, bodyBottom);
+          return finish([g.first, frag.next.cut === undefined ? 0 : 1 + Math.round(frag.next.cut * TABLE_CUT)], items.length, bodyBottom, cutsAvoid ? 2 : 0);
         }
         lastBody = lastI;
         y = bodyBottom + T.marginAfter;
-        prev = { ...this.style(lastI), marginAfter: T.marginAfter, keepWithNext: this.doc.blocks.slice(lastI + 1).find((b) => b.note === undefined)?.caption?.side === 'bottom' || undefined, breakInsideAvoid: undefined };
+        prev = { ...this.style(lastI), marginAfter: T.marginAfter, keepWithNext: this.doc.blocks.slice(lastI + 1).find((b) => b.note === undefined)?.caption?.side === 'bottom' || undefined, breakInsideAvoid: avoid };
         i = lastI;
         continue;
       }
@@ -2898,8 +2909,7 @@ export class Layout {
       } else {
         if (st.breakBefore || (inColumn && st.columnBreak)) return finish([i, 0], items.length, bodyBottom);
         // Class A: Rule 1 (break-after: avoid on the block before), Rule 2 (one break-inside: avoid around both).
-        const avoid = prev!.keepWithNext || (st.breakInsideAvoid !== undefined && st.breakInsideAvoid === prev!.breakInsideAvoid);
-        snap(avoid ? 2 : 0, [i, 0]);
+        snap(held(st.breakInsideAvoid) ? 2 : 0, [i, 0]);
         // y already holds the margin-bottom of the block before; the two collapse into the larger.
         top = y - prev!.marginAfter + Math.max(st.marginBefore, prev!.marginAfter);
       }
@@ -3349,6 +3359,7 @@ export class Layout {
         if (t.turn) add(`turn|${t.turn}`);
         if (t.fit) add(`fit|${t.fit}`);
         if (t.rowCut) add(`cut|${t.rowCut}`);
+        if (t.whole) add('whole');
         if (t.fixed || t.autoLeft || t.autoRight || t.rowMin) add(`fixed|${JSON.stringify(t.fixed ?? 0)}|${t.autoLeft ?? ''}|${t.autoRight ?? ''}|${t.rowMin ?? ''}`);
       }
     }

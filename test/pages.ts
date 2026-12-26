@@ -38,7 +38,7 @@ export async function runPages(dir: string, SUITE: string, modules: string): Pro
   return { bad, ran: `${engine} tests of pages by the engine, ${built} of them by the package; ${examples.length} examples and the command` };
 }
 /** A package and all it needs, from where they are installed: beside each other, or as pnpm puts them. */
-function copyWithNeeds(modules: string, name: string, to: string) {
+export function copyWithNeeds(modules: string, name: string, to: string) {
   const from = join(modules, name), there = join(to, name);
   mkdirSync(join(there, '..'), { recursive: true }); cpSync(from, there, { recursive: true, dereference: true, filter: (f) => !f.slice(from.length).includes('node_modules') });
   const real = realpathSync(from), beside = join(real, ...name.split('/').map(() => '..'));

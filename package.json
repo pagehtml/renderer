@@ -5,7 +5,7 @@
   "author": "Yechiel Ben David",
   "type": "module",
   "scripts": {
-    "build": "tsx renderer/node/build.ts",
+    "build": "tsx renderer/node/build.ts && tsx topdf/node/build.ts",
     "types": "tsc -p .",
     "test": "npm run build && npm run types && tsx test/run.ts"
   },
@@ -13,6 +13,7 @@
     "bidi-js": "1.1.0",
     "fflate": "0.8.4",
     "harfbuzzjs": "1.6.4",
+    "jpeg-js": "0.4.4",
     "linebreak": "2.2.0",
     "parse5": "8.1.1"
   },

@@ -1,0 +1,32 @@
+// Builds what is published of @pagehtml/pdf into dist/: the engine and the writer of the PDF in one file, and its types. What it
+// needs of others is installed with it.
+import { build } from 'esbuild';
+import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+const HERE = join(import.meta.dirname, '..'), OUT = join(HERE, 'dist');
+const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8')) as Record<string, unknown>;
+/** What is installed with the package. What is of ours is built into it. */
+const NEEDS = Object.fromEntries(Object.entries(own.dependencies as Record<string, string>).filter(([, v]) => !v.startsWith('workspace:')));
+
+export async function buildToPdf(): Promise<{ dir: string; bytes: number }> {
+  rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
+  await build({
+    bundle: true, format: 'esm', target: 'es2022', legalComments: 'none', logLevel: 'warning', absWorkingDir: HERE, minifySyntax: true, splitting: true, chunkNames: 'pages-[hash]',
+    entryPoints: { index: 'src/index.ts', node: 'src/node.ts', cli: 'src/cli.ts' }, outdir: 'dist', platform: 'neutral', mainFields: ['module', 'main'], external: [...Object.keys(NEEDS), 'node:*'],
+  });
+  writeFileSync(join(OUT, 'cli.js'), `#!/usr/bin/env node\n${readFileSync(join(OUT, 'cli.js'), 'utf8')}`); chmodSync(join(OUT, 'cli.js'), 0o755);
+  writeFileSync(join(OUT, 'index.d.ts'), `${readFileSync(join(HERE, 'src/types.ts'), 'utf8').replace(/^\/\/ What this.*\n/, '')}
+export declare const toPdf: Api['toPdf'];
+export declare const useBrotli: Api['useBrotli'];
+export declare const useSubsetter: Api['useSubsetter'];
+/** Thrown when there is no font at all to measure the text with. */
+export declare class NoFontError extends Error {}
+`);
+  for (const f of ['README.md', 'LICENSE', 'NOTICE']) writeFileSync(join(OUT, f), readFileSync(join(HERE, f)));
+  const { name, description, version, license } = own;
+  // What is published is this folder. The package of the source stays `private`, so it cannot go out by mistake.
+  writeFileSync(join(OUT, 'package.json'), `${JSON.stringify({ name, version, description, license, author: 'Yechiel Ben David', type: 'module', main: 'node.js', types: 'index.d.ts', exports: { '.': { types: './index.d.ts', node: './node.js', default: './index.js' } }, bin: { 'pagehtml-pdf': 'cli.js' }, engines: { node: '>=20' }, dependencies: NEEDS, homepage: 'https://pagehtml.org', repository: { type: 'git', url: 'git+https://github.com/pagehtml/renderer.git' }, bugs: 'https://github.com/pagehtml/renderer/issues', keywords: ['pagehtml', 'html', 'pdf', 'html-to-pdf', 'pdf-x', 'cmyk', 'pagination', 'typesetting', 'footnotes', 'hebrew', 'rtl', 'paged-media'], publishConfig: { access: 'public' }, sideEffects: false }, null, 2)}\n`);
+  return { dir: OUT, bytes: readFileSync(join(OUT, 'node.js')).length };
+}
+if (process.argv[1] && dirname(process.argv[1]) === import.meta.dirname) console.log((await buildToPdf()).dir);

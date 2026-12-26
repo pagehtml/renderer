@@ -239,6 +239,14 @@ export class Tables {
     return y;
   }
 
+  /** A page that starts the table with `f` has only the head of it, or not all of the head, and a page of its own (`full` high) would have more. */
+  headAlone(t: TablePos, f: Fragment, full: number): boolean {
+    const body = t.headRows ? this.groups(t).findIndex((g) => g.start >= t.headRows) : 0;
+    if (body <= 0) return false;
+    const alone = (x: Fragment | null) => !!x?.next && (x.next.group < body || (x.next.group === body && x.next.cut === undefined));
+    return alone(f) && !alone(this.fragment(t, 0, undefined, full, full, true));
+  }
+
   /** The height of the last row group: past it nothing of the table is left. */
   lastHeight(t: TablePos): number { const g = this.groups(t).at(-1); return g ? this.rowFrom(t, g.start, g.end) + this.box(t).rowH[g.end] : 0; }
 
