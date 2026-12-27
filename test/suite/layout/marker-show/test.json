@@ -1,0 +1,95 @@
+{
+  "rule": "marker-show",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "marker": {
+                  "text": "xI"
+                }
+              },
+              {
+                "marker": false
+              },
+              {
+                "marker": {
+                  "text": "xIII"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "marker": {
+                  "text": "xI"
+                }
+              },
+              {
+                "marker": false
+              },
+              {
+                "marker": {
+                  "text": "xII"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "marker": {
+                  "text": "1)"
+                }
+              },
+              {
+                "marker": {
+                  "text": "2)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "marker": {
+                  "text": "1."
+                }
+              },
+              {
+                "marker": {
+                  "text": "2."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

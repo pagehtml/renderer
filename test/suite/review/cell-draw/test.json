@@ -1,0 +1,44 @@
+{
+  "rule": "cell-draw",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "A row was taken out and the change is not settled. Is there a line through the text in it?",
+      "right": "The row is there, with a line through its text.",
+      "wrong": "The row is not there, or looks as any other."
+    }
+  ]
+}

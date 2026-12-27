@@ -1,0 +1,50 @@
+{
+  "rule": "date-show",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "December 23, 2020"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "December 27, 2026"
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "Dec 3"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "December 27"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

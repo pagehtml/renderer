@@ -1,0 +1,109 @@
+{
+  "rule": "page-blank",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "boxes": []
+          },
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "boxes": []
+          },
+          {
+            "boxes": [
+              {
+                "text": "h"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

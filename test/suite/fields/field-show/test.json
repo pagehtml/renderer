@@ -1,0 +1,56 @@
+{
+  "rule": "field-show",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a full name",
+                "x": 20,
+                "y": 20,
+                "width": 110
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "a full name"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a "
+        ]
+      }
+    }
+  ]
+}

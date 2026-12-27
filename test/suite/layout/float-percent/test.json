@@ -1,0 +1,51 @@
+{
+  "rule": "float-percent",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 60,
+                "y": 20
+              }
+            ],
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20
+              }
+            ],
+            "lines": [
+              {
+                "text": "a",
+                "x": 100,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

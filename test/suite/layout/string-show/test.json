@@ -1,0 +1,265 @@
+{
+  "rule": "string-show",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "B"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "C"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": []
+          },
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "C"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "C"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "B"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-4.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": []
+          },
+          {
+            "boxes": []
+          },
+          {
+            "boxes": []
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "A"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "B"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "D"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

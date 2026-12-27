@@ -1,0 +1,59 @@
+{
+  "rule": "style-known-keep",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "One 7"
+              },
+              {
+                "text": "Two"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "Two 1"
+              },
+              {
+                "text": "Two"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The list is old, and is shown as it is written."
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "One 7",
+          "Two"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "Two 1",
+          "Two"
+        ]
+      }
+    }
+  ]
+}

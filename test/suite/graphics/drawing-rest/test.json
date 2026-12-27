@@ -1,0 +1,37 @@
+{
+  "rule": "drawing-rest",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20,
+                "width": 40,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false
+      }
+    },
+    {
+      "kind": "person",
+      "question": "A drawing has a red square and a filter that is not allowed. Is the red square there?",
+      "right": "It is there.",
+      "wrong": "Nothing is drawn."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "rule": "table-style-ignored",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 50,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "a"
+        ],
+        "reported": false
+      },
+      "wrong": {
+        "text": []
+      }
+    }
+  ]
+}

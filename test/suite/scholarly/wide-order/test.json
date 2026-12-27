@@ -1,0 +1,71 @@
+{
+  "rule": "wide-order",
+  "roles": [
+    "paginator"
+  ],
+  "level": "is",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "בבבד",
+                    "x": 132.5
+                  },
+                  {
+                    "text": "בבבא",
+                    "x": 70
+                  },
+                  {
+                    "text": "בבב"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "בבבד",
+                    "x": 130,
+                    "width": 50
+                  },
+                  {
+                    "text": "בבבא",
+                    "x": 65,
+                    "width": 50
+                  },
+                  {
+                    "text": "בבב",
+                    "x": 20,
+                    "width": 30
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "A line has room to fill, and both `--pagehtml-wide-letters: auto` and `--pagehtml-word-space-max` with `--pagehtml-letter-space-max`. What is done first?",
+      "right": "Letters are drawn wide, and only what is left goes between the letters.",
+      "wrong": "Room is put between the letters, and no letter is wide."
+    }
+  ]
+}

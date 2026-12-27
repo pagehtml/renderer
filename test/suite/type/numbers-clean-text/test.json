@@ -1,0 +1,50 @@
+{
+  "rule": "numbers-clean-text",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "is",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "רצח"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "רחצ"
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "רצח"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "רחצ"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

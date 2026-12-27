@@ -1,0 +1,47 @@
+{
+  "rule": "text-reference",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa bb"
+              },
+              {
+                "text": "cc"
+              },
+              {
+                "text": "see aa bb cc"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa bb"
+              },
+              {
+                "text": "cc"
+              },
+              {
+                "text": "see old"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "rule": "note-float",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 d",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1. bc",
+                "note": true,
+                "y": 160
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "abc d",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

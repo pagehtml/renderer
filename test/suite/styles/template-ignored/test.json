@@ -1,0 +1,46 @@
+{
+  "rule": "template-ignored",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": false,
+        "pages": [
+          {
+            "width": 200,
+            "height": 200,
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": true
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "reported": false,
+        "text": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "reported": true
+      }
+    }
+  ]
+}

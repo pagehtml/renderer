@@ -1,0 +1,49 @@
+{
+  "rule": "layout-report",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

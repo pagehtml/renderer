@@ -1,0 +1,53 @@
+{
+  "rule": "page-mirror",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 40
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

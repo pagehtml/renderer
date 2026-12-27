@@ -1,0 +1,149 @@
+{
+  "rule": "tab-stop",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "b",
+                    "x": 100
+                  },
+                  {
+                    "text": "c",
+                    "x": 120
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "b",
+                    "x": 70
+                  },
+                  {
+                    "text": "c",
+                    "x": 120
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 40
+                  },
+                  {
+                    "text": "b",
+                    "x": 100
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 40
+                  },
+                  {
+                    "text": "b",
+                    "x": 120
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "b",
+                    "x": 50
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "b",
+                    "x": 100
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "rule": "marker-text",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "is",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "1. a"
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "y": 20,
+                "marker": {
+                  "text": "1"
+                }
+              },
+              {
+                "text": "c",
+                "y": 40,
+                "marker": {
+                  "text": "3"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "y": 20,
+                "marker": {
+                  "text": "1"
+                }
+              },
+              {
+                "text": "c",
+                "y": 40,
+                "marker": {
+                  "text": "2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

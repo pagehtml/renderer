@@ -18,6 +18,10 @@ export interface Made {
   ligature?: boolean;
   /** In Hebrew, digits and full stops are half as wide. */
   hebrewDigits?: boolean;
+  /** Digits half as wide, for `onum` and for `ss01`. */
+  forms?: boolean;
+  /** It has a table `MATH`, for equations. */
+  math?: boolean;
   /** Widths of single characters. */
   widths?: Record<number, number>;
 }
@@ -31,7 +35,7 @@ const EMPTY = (cp: number) => cp === 0x20 || cp === 0xa0;
 
 export function make(f: Made): Uint8Array {
   const cps = f.chars.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i)).sort((a, b) => a - b), W = f.width ?? 1000;
-  const digits = f.hebrewDigits ? cps.filter((cp) => (cp >= 0x30 && cp <= 0x39) || cp === 0x2e) : [];
+  const digits = f.hebrewDigits || f.forms ? cps.filter((cp) => (cp >= 0x30 && cp <= 0x39) || cp === 0x2e) : [];
   // Characters that look the same are one glyph, but for those a table of the font speaks of.
   const own = new Set([...digits, ...(f.ligature ? [0x66, 0x69] : []), ...(f.kernSpace ? [0x20, 0x61] : [])]);
   // Glyph 0 is what a missing character is drawn as. After the characters: the ligature, and the digits of Hebrew.
@@ -86,7 +90,11 @@ export function make(f: Made): Uint8Array {
   if (f.kernSpace) tables.kern = [...u16(0, 1, 0, 14 + 6, 1), ...u16(1, 6, 0, 0), ...u16(glyphOf.get(0x20)!, glyphOf.get(0x61)!, f.kernSpace & 65535)];
   const marks = [...new Set(cps.filter(MARKS).map((cp) => glyphOf.get(cp)!))];
   if (marks.length) tables.GDEF = [...u32(0x10000), ...u16(12, 0, 0, 0), ...u16(2, marks.length), ...marks.flatMap((g) => u16(g, g, 3))];
-  if (lig || heb.length) {
+  if (f.forms) {
+    const one = [...u16(1, 0, 1, 8), ...u16(2, 6 + heb.length * 2, heb.length), ...u16(...heb.map((h) => h[1])), ...u16(1, heb.length), ...u16(...heb.map((h) => h[0]))], lookups = [...u16(1, 4), ...one];
+    const feats = [...u16(2), ...tag('onum'), ...u16(14), ...tag('ss01'), ...u16(20), ...u16(0, 1, 0), ...u16(0, 1, 0)], scripts = [...u16(1), ...tag('DFLT'), ...u16(8), ...u16(4, 0), ...u16(0, 0xffff, 2, 0, 1)];
+    tables.GSUB = [...u32(0x10000), ...u16(10, 10 + scripts.length, 10 + scripts.length + feats.length), ...scripts, ...feats, ...lookups];
+  } else if (lig || heb.length) {
     // Lookup 0: the ligature. Lookup 1: digits for digits. Latin asks for the first, Hebrew for the second.
     const L0 = lig ? [...u16(1, 8, 1, 14), ...u16(1, 1, glyphOf.get(0x66)!), ...u16(1, 4), ...u16(lig, 2, glyphOf.get(0x69)!)] : [...u16(1, 8, 0), 0, 0];
     const L1 = heb.length ? [...u16(2, 6 + heb.length * 2, heb.length), ...u16(...heb.map((h) => h[1])), ...u16(1, heb.length), ...u16(...heb.map((h) => h[0]))] : [...u16(2, 6, 0), ...u16(1, 0)];
@@ -97,6 +105,8 @@ export function make(f: Made): Uint8Array {
     const scripts = [...u16(3), ...tag('DFLT'), ...u16(20), ...tag('hebr'), ...u16(20 + s0.length), ...tag('latn'), ...u16(20), ...s0, ...s1];
     tables.GSUB = [...u32(0x10000), ...u16(10, 10 + scripts.length, 10 + scripts.length + feats.length), ...scripts, ...feats, ...lookups];
   }
+
+  if (f.math) tables.MATH = [...u32(0x10000), ...u16(10, 224, 232), ...u16(50, 50, 1000, 1000), ...Array.from({ length: 51 }, (_, i) => u16(i === 1 ? 250 : 100, 0)).flat(), ...u16(0), ...u16(0, 0, 0, 0), ...u16(0, 0, 0, 0, 0)];
 
   const names = Object.keys(tables).sort((a, b) => (a < b ? -1 : 1)), nt = names.length, p2 = 2 ** Math.floor(Math.log2(nt));
   const sum = (b: number[]) => { let s = 0; for (let i = 0; i < b.length; i += 4) s = (s + (((b[i] << 24) | ((b[i + 1] ?? 0) << 16) | ((b[i + 2] ?? 0) << 8) | (b[i + 3] ?? 0)) >>> 0)) >>> 0; return s; };
@@ -120,6 +130,11 @@ export const FONTS = {
   Joined: make({ family: 'Joined', chars: LATIN, ligature: true }),
   Scripts: make({ family: 'Scripts', chars: [...LATIN, ...HEBREW], hebrewDigits: true, ligature: true }),
   Thai: make({ family: 'Thai', chars: [[0x20, 0x20], [0xe01, 0xe3a], [0xe40, 0xe4e]] }),
+  Maths: make({ family: 'Maths', chars: [...LATIN, [0x2212, 0x2212]], width: 500, math: true }),
+  Forms: make({ family: 'Forms', chars: LATIN, forms: true }),
+  Eastern: make({ family: 'Eastern', chars: [[0x3001, 0x3002], [0x4e00, 0x4e0f]] }),
+  Arabic: make({ family: 'Arabic', chars: [[0x20, 0x20], [0x621, 0x63a], [0x640, 0x64a]], widths: { 0x640: 200 } }),
+  Wide: make({ family: 'Wide', chars: [...LATIN, ...HEBREW, [0x5f3, 0x5f4], [0xfb21, 0xfb28]], widths: Object.fromEntries(Array.from({ length: 8 }, (_, i) => [0xfb21 + i, 2000])) }),
   Closed: make({ family: 'Closed', chars: LATIN, fsType: 2 }),
   OldOpen: make({ family: 'OldOpen', chars: LATIN, fsType: 0x000c, version: 2 }),
   Unsaid: make({ family: 'Unsaid', chars: LATIN, noOs2: true }),

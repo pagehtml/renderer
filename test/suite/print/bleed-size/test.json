@@ -1,0 +1,35 @@
+{
+  "rule": "bleed-size",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "width": 200,
+            "height": 200,
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "width": 212
+          }
+        ]
+      }
+    }
+  ]
+}

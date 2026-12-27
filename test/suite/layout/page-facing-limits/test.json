@@ -1,0 +1,216 @@
+{
+  "rule": "page-facing-limits",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "A"
+              },
+              {
+                "text": "B"
+              },
+              {
+                "text": "C"
+              },
+              {
+                "text": "D"
+              },
+              {
+                "text": "E"
+              },
+              {
+                "text": "F"
+              },
+              {
+                "text": "G"
+              },
+              {
+                "text": "H"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "h"
+              },
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              },
+              {
+                "text": "o"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "p"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              },
+              {
+                "text": "s"
+              },
+              {
+                "text": "t"
+              },
+              {
+                "text": "u"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "A"
+              },
+              {
+                "text": "B"
+              },
+              {
+                "text": "C"
+              },
+              {
+                "text": "D"
+              },
+              {
+                "text": "E"
+              },
+              {
+                "text": "F"
+              },
+              {
+                "text": "G"
+              },
+              {
+                "text": "H"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "h"
+              },
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              },
+              {
+                "text": "o"
+              },
+              {
+                "text": "p"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              },
+              {
+                "text": "s"
+              },
+              {
+                "text": "t"
+              },
+              {
+                "text": "u"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The pages differ by three lines, and no page ends more than two lines higher."
+    }
+  ]
+}

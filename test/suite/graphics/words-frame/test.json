@@ -1,0 +1,67 @@
+{
+  "rule": "words-frame",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bb",
+                    "x": 50
+                  },
+                  {
+                    "text": "cc",
+                    "x": 80
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bb",
+                    "x": 52
+                  },
+                  {
+                    "text": "cc",
+                    "x": 84
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "A `span` with an `outline` goes on to a second line. Is there a whole frame on each line?",
+      "right": "Two frames, each with four sides.",
+      "wrong": "The frame is open where the line ends."
+    }
+  ]
+}

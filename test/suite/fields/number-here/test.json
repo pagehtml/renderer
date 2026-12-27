@@ -1,0 +1,49 @@
+{
+  "rule": "number-here",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "2 of 2"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "9 of 9"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -17,3 +17,4 @@ export { RunningHeads, type PlacedElement, pageGeometry, marginsOf, turnedPoint,
 export { holds, fillReferences, pageOfTarget, anchorsOf, type RefsResult } from './refs';
 export { Tables, rootTable, columnMeasures, columnWidths, fixedWidths, rowLayout, type TableBox, type TableWidths, type CellBox, type ColumnMeasures, type RowLayout, type CellPiece, type PageBox } from './table';
 export { MathFont, MathSetter, type MathText, type SetMath } from './math';
+export { holdsFloats, turnedBox, type Quarter } from './seen';

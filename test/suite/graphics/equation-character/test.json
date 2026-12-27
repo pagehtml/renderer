@@ -1,0 +1,80 @@
+{
+  "rule": "equation-character",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 45
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 160,
+                "y": 25
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 30,
+                "y": 25,
+                "width": 10
+              }
+            ],
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "b",
+                    "x": 40
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 40
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In this font a digit is half as wide as in that of the text."
+    }
+  ]
+}

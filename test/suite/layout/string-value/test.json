@@ -1,0 +1,35 @@
+{
+  "rule": "string-value",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "1 One"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "0 One1"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

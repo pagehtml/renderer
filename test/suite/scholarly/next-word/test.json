@@ -1,0 +1,55 @@
+{
+  "rule": "next-word",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "bb"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "דד׳"
+              }
+            ]
+          },
+          {
+            "boxes": []
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "(bb),"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "1"
+              }
+            ]
+          },
+          {
+            "boxes": []
+          }
+        ]
+      }
+    }
+  ]
+}

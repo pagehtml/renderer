@@ -1,0 +1,28 @@
+{
+  "rule": "theme-missing",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "frames": [
+              {
+                "background": "#eeeeee"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false
+      }
+    }
+  ]
+}

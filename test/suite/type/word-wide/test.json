@@ -1,0 +1,44 @@
+{
+  "rule": "word-wide",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "bb"
+              },
+              {
+                "text": "aaaaaaaaaaaaaaaa"
+              },
+              {
+                "text": "aaaa cc"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "bb aaaaaaaaaaaaa"
+              },
+              {
+                "text": "aaaaaaa cc"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

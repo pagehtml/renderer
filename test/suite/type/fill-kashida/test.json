@@ -1,0 +1,144 @@
+{
+  "rule": "fill-kashida",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 130
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 40
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "why": "The line lacks 90, and a kashida of this font is 2 wide. Of 27 that `low` gives, 13 whole ones take 26."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 94
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 130
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "why": "The line lacks 90, and a kashida of this font is 2 wide. Of 27 that `low` gives, 13 whole ones take 26."
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 66
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 94
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "why": "The line lacks 90, and a kashida of this font is 2 wide. Of 27 that `low` gives, 13 whole ones take 26."
+    }
+  ]
+}

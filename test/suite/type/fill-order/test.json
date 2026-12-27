@@ -1,0 +1,85 @@
+{
+  "rule": "fill-order",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 62.86
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 105.71
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 148.57
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.09
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.18
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 149.27
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

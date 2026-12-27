@@ -1,0 +1,117 @@
+{
+  "rule": "box-page",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "x",
+                "x": 120,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "x",
+                "x": 120,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b"
+              },
+              {
+                "text": "x"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "x"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

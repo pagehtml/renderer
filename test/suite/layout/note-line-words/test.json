@@ -1,0 +1,71 @@
+{
+  "rule": "note-line-words",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "name": "footnote",
+                "text": "Notes",
+                "x": 75,
+                "y": 140
+              }
+            ],
+            "noteLines": [
+              {
+                "x": 20,
+                "y": 149,
+                "width": 50,
+                "height": 2
+              },
+              {
+                "x": 130,
+                "y": 149,
+                "width": 50,
+                "height": 2
+              }
+            ],
+            "lines": [
+              {
+                "text": "a1",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "note": true,
+                "y": 160
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "Notes",
+                "x": 20
+              }
+            ],
+            "noteLines": [
+              {
+                "x": 20,
+                "width": 160
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

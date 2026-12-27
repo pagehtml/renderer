@@ -1,0 +1,55 @@
+{
+  "rule": "columns-widths-fit",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaa",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "aaa aaaa",
+                "x": 100,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaa",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "aaa",
+                "x": 60,
+                "y": 20
+              },
+              {
+                "text": "aaaa",
+                "x": 60,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The lengths are 80 together and the element is 160 wide, so each is twice as long."
+    }
+  ]
+}

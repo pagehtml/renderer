@@ -1,0 +1,47 @@
+{
+  "rule": "lines-greedy",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaa bbbbb cc"
+              },
+              {
+                "text": "dddddddddd"
+              },
+              {
+                "text": "eeeeeee"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaa bbbbb"
+              },
+              {
+                "text": "cc dddddddddd"
+              },
+              {
+                "text": "eeeeeee"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -196,7 +196,8 @@ export class RunningHeads {
   }
 
   private value(a: { i: number; set: StringSet }): string {
-    const b = this.layout.doc.blocks[a.i];
+    // The text of the block, without the signs of its notes.
+    const b = this.layout.doc.blocks[a.i], words = b.runs?.some((r) => r.note !== undefined) ? targetText(this.layout.doc, b.id) : saidOf(b).replace(/[\n\t]/g, ' ');
     if (a.set.parts.some((p) => 'count' in p)) {
       // Counters: as they are once the element was counted, all of them at one pass over the document.
       const key = (i: number, p: { count: string; style: CounterStyle }) => `${i}|${p.count}|${p.style}`;
@@ -204,9 +205,9 @@ export class RunningHeads {
         const all = [...this.sets!.values()].flat().flatMap((x) => x.set.parts.flatMap((p) => ('count' in p ? [{ key: key(x.i, p), block: this.layout.doc.blocks[x.i].id, parts: [p] }] : [])));
         this.chapters = new Map(countedAt(this.layout.doc, all).map((t, i) => [all[i].key, t]));
       }
-      return a.set.parts.map((p) => ('text' in p ? p.text : 'content' in p ? saidOf(b).replace(/[\n\t]/g, ' ') : 'count' in p ? this.chapters!.get(key(a.i, p)) ?? '' : '')).join('');
+      return a.set.parts.map((p) => ('text' in p ? p.text : 'content' in p ? words : 'count' in p ? this.chapters!.get(key(a.i, p)) ?? '' : '')).join('');
     }
-    return a.set.parts.map((p) => ('text' in p ? p.text : 'content' in p ? saidOf(b).replace(/[\n\t]/g, ' ') : '')).join('');
+    return a.set.parts.map((p) => ('text' in p ? p.text : 'content' in p ? words : '')).join('');
   }
 
   /** `string(name, which)` on page k (GCPM 3, §1.2). */

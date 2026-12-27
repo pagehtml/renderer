@@ -1,0 +1,129 @@
+{
+  "rule": "wide-which",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "בבבד",
+                    "x": 140,
+                    "width": 40
+                  },
+                  {
+                    "text": "בבאא",
+                    "x": 75,
+                    "width": 50
+                  },
+                  {
+                    "text": "בבבב",
+                    "x": 20,
+                    "width": 40
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "בבבד",
+                    "x": 130,
+                    "width": 50
+                  },
+                  {
+                    "text": "בבאא",
+                    "x": 80,
+                    "width": 40
+                  },
+                  {
+                    "text": "בבבב",
+                    "x": 20,
+                    "width": 40
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "בבבד",
+                    "x": 130,
+                    "width": 50
+                  },
+                  {
+                    "text": "בבבאָ",
+                    "x": 75,
+                    "width": 40
+                  },
+                  {
+                    "text": "בבבב",
+                    "x": 20,
+                    "width": 40
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "בבבד",
+                    "x": 140,
+                    "width": 40
+                  },
+                  {
+                    "text": "בבבאָ",
+                    "x": 75,
+                    "width": 50
+                  },
+                  {
+                    "text": "בבבב",
+                    "x": 20,
+                    "width": 40
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

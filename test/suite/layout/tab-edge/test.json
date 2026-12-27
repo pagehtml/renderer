@@ -1,0 +1,105 @@
+{
+  "rule": "tab-edge",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "b",
+                    "x": 170
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "b",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaaaaaaaaaaa",
+                    "x": 20
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "b",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaaaaaaaaaaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "b",
+                    "x": 140
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

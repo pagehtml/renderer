@@ -1,0 +1,102 @@
+{
+  "rule": "grid-snap",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "h",
+                "x": 20,
+                "y": 40
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 80
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 120
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "h",
+                "x": 20,
+                "y": 40
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 70
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 95
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "baseline": 33
+              },
+              {
+                "baseline": 53
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "baseline": 33
+              },
+              {
+                "baseline": 73
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The first line is 24 high, no more than a quarter of a step above one step."
+    }
+  ]
+}

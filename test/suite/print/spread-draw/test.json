@@ -1,0 +1,41 @@
+{
+  "rule": "spread-draw",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 150,
+                "y": 100
+              },
+              {
+                "x": 50,
+                "y": 100
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 150,
+                "y": 100
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

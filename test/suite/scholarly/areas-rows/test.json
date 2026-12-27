@@ -1,0 +1,158 @@
+{
+  "rule": "areas-rows",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a12"
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 124,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 20,
+                "y": 160,
+                "note": true
+              }
+            ],
+            "noteLines": [
+              {
+                "x": 20,
+                "y": 118
+              },
+              {
+                "x": 20,
+                "y": 154
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "noteLines": [
+              {
+                "x": 20,
+                "y": 134
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a12"
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 160,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 110,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a12"
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 124,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 20,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a12"
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 160,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 105,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a12"
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 160,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 100,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

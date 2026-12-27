@@ -1,0 +1,83 @@
+{
+  "rule": "box-order",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "placed": [
+              {
+                "x": 20,
+                "behind": true
+              },
+              {
+                "x": 30,
+                "behind": false
+              },
+              {
+                "x": 10,
+                "behind": false
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "placed": [
+              {
+                "x": 10
+              },
+              {
+                "x": 20
+              },
+              {
+                "x": 30
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "placed": [
+              {
+                "x": 10,
+                "y": 30,
+                "width": 40,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "placed": [
+              {
+                "x": 20,
+                "y": 20,
+                "width": 20,
+                "height": 40
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The place is that of the box before it is turned."
+    }
+  ]
+}

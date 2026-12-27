@@ -1,0 +1,118 @@
+{
+  "rule": "space-min",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbbb",
+                    "x": 66.67
+                  },
+                  {
+                    "text": "cccc",
+                    "x": 113.33
+                  },
+                  {
+                    "text": "dd",
+                    "x": 160
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbbb",
+                    "x": 80
+                  },
+                  {
+                    "text": "cccc",
+                    "x": 140
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "dd",
+                    "x": 20
+                  },
+                  {
+                    "text": "eeee",
+                    "x": 50
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Four words are 170 wide, and their three spaces shrink to two thirds."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa bbbb cccc"
+              },
+              {
+                "text": "dd eeee"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa bbbb cccc dd"
+              },
+              {
+                "text": "eeee"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

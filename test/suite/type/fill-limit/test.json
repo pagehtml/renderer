@@ -1,0 +1,239 @@
+{
+  "rule": "fill-limit",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.09
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.18
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 149.27
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.33
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.67
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 150
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Three spaces of 12 take 6 of the 10 that are left, and the other 4 stand after 11 letters."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.2
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.4
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 149.6
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.09
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.18
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 149.27
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The letters take 2.2, and what is left goes back to the spaces."
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.33
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.67
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 150
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.09
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.18
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 149.27
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

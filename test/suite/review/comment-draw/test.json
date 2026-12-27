@@ -1,0 +1,55 @@
+{
+  "rule": "comment-draw",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a b"
+              },
+              {
+                "text": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "a b"
+        ],
+        "hidden": []
+      },
+      "wrong": {
+        "text": [
+          "a b",
+          "x"
+        ]
+      }
+    }
+  ]
+}

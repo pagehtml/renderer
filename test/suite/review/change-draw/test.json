@@ -1,0 +1,56 @@
+{
+  "rule": "change-draw",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "a b c"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a b"
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa bb cc dd"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa bb dd"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "In `one <ins>two</ins> <del>three</del>`, is there a line under \"0000000b\" and a line through \"three\"?",
+      "right": "Under \"0000000b\", and through \"three\".",
+      "wrong": "No lines, or \"three\" is not there."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "rule": "tab-justify",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "e",
+                    "x": 40
+                  },
+                  {
+                    "text": "b",
+                    "x": 60
+                  },
+                  {
+                    "text": "c",
+                    "x": 170
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "dddddddddddddddd",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "a",
+                    "x": 20
+                  },
+                  {
+                    "text": "e",
+                    "x": 90
+                  },
+                  {
+                    "text": "b",
+                    "x": 110
+                  },
+                  {
+                    "text": "c",
+                    "x": 170
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "dddddddddddddddd",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "rule": "form-caps",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aB",
+                "x": 20,
+                "y": 20,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 15
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In this font capitals are 5 wide, and small letters come from another, 10 wide."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aB",
+                "x": 20,
+                "y": 20,
+                "width": 9
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In this font capitals are 5 wide, and small letters come from another, 10 wide."
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aB",
+                "x": 20,
+                "y": 20,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 9
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In this font capitals are 5 wide, and small letters come from another, 10 wide."
+    }
+  ]
+}

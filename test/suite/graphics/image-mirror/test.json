@@ -1,0 +1,44 @@
+{
+  "rule": "image-mirror",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20,
+                "width": 40,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": -20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "With `scale: -1 1`, does an arrow that points right in the image point left?",
+      "right": "It points left.",
+      "wrong": "It points right, or down."
+    }
+  ]
+}

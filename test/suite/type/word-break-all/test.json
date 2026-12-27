@@ -1,0 +1,85 @@
+{
+  "rule": "word-break-all",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbbbbbbbbbb"
+              },
+              {
+                "text": "bbbbbb"
+              },
+              {
+                "text": "aaaaaaaaaaaaaaa"
+              },
+              {
+                "text": "a,b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa"
+              },
+              {
+                "text": "bbbbbbbbbbbbbbbbbb"
+              },
+              {
+                "text": "aaaaaaaaaaaaaaaa"
+              },
+              {
+                "text": ",b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaaaaa"
+              },
+              {
+                "text": ",b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaaaa"
+              },
+              {
+                "text": "a,b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "rule": "end-space",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 170
+              },
+              {
+                "text": "b",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 160
+              },
+              {
+                "text": "b",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "a",
+          "b"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a ",
+          "b"
+        ]
+      }
+    }
+  ]
+}

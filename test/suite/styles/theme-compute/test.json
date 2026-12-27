@@ -1,0 +1,80 @@
+{
+  "rule": "theme-compute",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "frames": [
+              {
+                "background": "#204060"
+              },
+              {
+                "background": "#8cb3d9"
+              },
+              {
+                "background": "#102030"
+              },
+              {
+                "background": "#ffffff"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "frames": [
+              {
+                "background": "#204060"
+              },
+              {
+                "background": "#a6b3bf"
+              },
+              {
+                "background": "#102030"
+              },
+              {
+                "background": "#ffffff"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The last value counts, also when it stands after the place where it is used. A lightness above 100 is cut to 100."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

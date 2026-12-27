@@ -1,0 +1,91 @@
+{
+  "rule": "page-sideways",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "width": 200,
+            "height": 300,
+            "boxes": [
+              {
+                "text": "h",
+                "x": 20,
+                "y": 0
+              }
+            ],
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaa aaaaaaaaaaaa",
+                "x": 140,
+                "y": 20,
+                "width": 20,
+                "height": 260,
+                "turned": 90
+              },
+              {
+                "text": "ab",
+                "x": 160,
+                "y": 20,
+                "width": 20,
+                "height": 20,
+                "turned": 90
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "width": 300,
+            "height": 200
+          }
+        ]
+      },
+      "why": "A line is as long as the text area is high, 26 letters."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "ab",
+                "x": 20,
+                "y": 260,
+                "width": 20,
+                "height": 20,
+                "turned": 270
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "ab",
+                "x": 160,
+                "y": 20,
+                "width": 20,
+                "height": 20,
+                "turned": 90
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

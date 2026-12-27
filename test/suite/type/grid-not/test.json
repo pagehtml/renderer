@@ -1,0 +1,49 @@
+{
+  "rule": "grid-not",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 50
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

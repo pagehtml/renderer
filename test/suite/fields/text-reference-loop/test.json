@@ -1,0 +1,59 @@
+{
+  "rule": "text-reference-loop",
+  "roles": [
+    "writer",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa old"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aa aa old"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "text-reference-loop",
+        "level": "error",
+        "line": 19,
+        "column": 14
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "text-reference-loop",
+        "level": "error",
+        "line": 18,
+        "column": 14
+      }
+    }
+  ]
+}

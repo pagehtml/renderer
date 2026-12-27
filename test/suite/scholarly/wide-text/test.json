@@ -1,0 +1,55 @@
+{
+  "rule": "wide-text",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "בבבד בבבא בבב"
+              },
+              {
+                "text": "בבבבבבבב"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "בבבﬢ בבבﬡ בבב"
+              },
+              {
+                "text": "בבבבבבבב"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "בבבד בבבא בבב"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "בבבד בבבﬡ בבב"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "rule": "running-values",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "A 1"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "B 2"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "0 0"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "0 0"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

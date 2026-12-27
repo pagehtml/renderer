@@ -1,0 +1,445 @@
+{
+  "rule": "around-sides",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "A",
+                "x": 205,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "B",
+                "x": 205,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "C",
+                "x": 205,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "d",
+                "x": 20,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "D",
+                "x": 205,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "e",
+                "x": 20,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "E",
+                "x": 320,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "x",
+                "x": 120,
+                "y": 105
+              },
+              {
+                "text": "f",
+                "x": 20,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "F",
+                "x": 320,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "y12",
+                "x": 120,
+                "y": 125
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "A",
+                "x": 205,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "B",
+                "x": 205,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "C",
+                "x": 205,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "d",
+                "x": 20,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "D",
+                "x": 205,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "e",
+                "x": 20,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "E",
+                "x": 205,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "x",
+                "x": 120,
+                "y": 105
+              },
+              {
+                "text": "f",
+                "x": 20,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "F",
+                "x": 205,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "y12",
+                "x": 120,
+                "y": 125
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "A",
+                "x": 205,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "B",
+                "x": 205,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "C",
+                "x": 205,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "d",
+                "x": 20,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "D",
+                "x": 205,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "e",
+                "x": 20,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "E",
+                "x": 281.4,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "x",
+                "x": 128.6,
+                "y": 105
+              },
+              {
+                "text": "f",
+                "x": 20,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "F",
+                "x": 281.4,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "y12",
+                "x": 128.6,
+                "y": 125
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "A",
+                "x": 205,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "B",
+                "x": 205,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "C",
+                "x": 205,
+                "y": 60,
+                "note": true
+              },
+              {
+                "text": "d",
+                "x": 20,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "D",
+                "x": 205,
+                "y": 80,
+                "note": true
+              },
+              {
+                "text": "e",
+                "x": 20,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "E",
+                "x": 290,
+                "y": 100,
+                "note": true
+              },
+              {
+                "text": "x",
+                "x": 120,
+                "y": 105
+              },
+              {
+                "text": "f",
+                "x": 20,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "F",
+                "x": 290,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "y12",
+                "x": 120,
+                "y": 125
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "p"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "A",
+                "x": 20,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "a",
+                "x": 205,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "x12",
+                "x": 20,
+                "y": 45
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "p"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "A",
+                "x": 205,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "x12",
+                "x": 20,
+                "y": 45
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

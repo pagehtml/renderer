@@ -1,0 +1,53 @@
+{
+  "rule": "emphasis-marks",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "ab",
+                "x": 20,
+                "y": 20,
+                "width": 20,
+                "height": 20
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "height": 30
+              },
+              {
+                "y": 50
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "Does each letter have one dot above it, and the comma and the space none?",
+      "right": "<span style=\"text-emphasis-style: dot\">One, two</span>, with six dots.",
+      "wrong": "The same, with eight dots."
+    }
+  ]
+}

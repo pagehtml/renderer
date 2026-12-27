@@ -1,0 +1,37 @@
+{
+  "rule": "hang-not",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa,",
+                "x": 80
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa,",
+                "x": 85
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

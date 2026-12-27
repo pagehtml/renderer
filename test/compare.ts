@@ -1,7 +1,12 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { parse } from 'parse5';
 
 /** What a result of a test is made of. */
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
+
+/** The rules of a suite, each as `module/rule`: the folders of its folders. */
+export const rulesIn = (suite: string) => readdirSync(suite, { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => readdirSync(join(suite, d.name)).map((r) => `${d.name}/${r}`));
 
 /** Where what a program gave is not what a test asks for: what the test names, and nothing of the rest. Lengths to a tenth of a pixel. Empty: it is. */
 export function unlike(want: Json, got: unknown, at = ''): string[] {

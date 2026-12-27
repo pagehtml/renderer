@@ -1,0 +1,162 @@
+{
+  "rule": "line-fit",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "h"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "i"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "h"
+              },
+              {
+                "text": "i"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Under seven lines there are 10 left, as much as the size of the font."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "1 x",
+                "note": true
+              }
+            ]
+          },
+          {}
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "1 x",
+                "note": true
+              }
+            ]
+          },
+          {}
+        ]
+      },
+      "why": "With 20 for the note 130 are left. Six lines fit, and there are 10 for a seventh."
+    }
+  ]
+}

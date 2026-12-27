@@ -1,0 +1,60 @@
+{
+  "rule": "margin-free",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "h1",
+                "x": 40,
+                "y": 160
+              },
+              {
+                "text": "x",
+                "x": 210,
+                "y": 160,
+                "note": true
+              }
+            ],
+            "noteLines": []
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {},
+          {}
+        ]
+      }
+    }
+  ]
+}

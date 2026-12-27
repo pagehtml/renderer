@@ -1,0 +1,93 @@
+{
+  "rule": "page-name-first",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "rule": "margin-place",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 210,
+                "y": 40,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 40,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 210,
+                "y": 40,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 40,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "x",
+                "x": 10,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 40,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-4.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "x",
+                "x": 10,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 40,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-5.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 210,
+                "y": 40,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 40,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-6.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 210,
+                "y": 45,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 210,
+                "y": 40,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-7.html",
+      "right": {
+        "pages": [
+          {},
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "x",
+                "x": 10,
+                "y": 40,
+                "note": true
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {},
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "b1",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "x",
+                "x": 210,
+                "y": 40,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

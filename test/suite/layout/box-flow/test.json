@@ -1,0 +1,74 @@
+{
+  "rule": "box-flow",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "p",
+                "x": 70,
+                "y": 20
+              },
+              {
+                "text": "r",
+                "x": 120,
+                "y": 20
+              },
+              {
+                "text": "q",
+                "x": 70,
+                "y": 40
+              },
+              {
+                "text": "t",
+                "x": 120,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "p",
+                "x": 70,
+                "y": 20
+              },
+              {
+                "text": "t",
+                "x": 120,
+                "y": 20
+              },
+              {
+                "text": "q",
+                "x": 70,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

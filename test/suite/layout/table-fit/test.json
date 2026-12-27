@@ -1,0 +1,136 @@
+{
+  "rule": "table-fit",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 70,
+                "height": 20
+              },
+              {
+                "width": 70,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 62,
+                "height": 17.7
+              },
+              {
+                "width": 62,
+                "height": 17.7
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The table is 180 wide, and 160 or less when the paddings are less."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaa",
+                "x": 20,
+                "y": 20,
+                "width": 80
+              },
+              {
+                "text": "aaaaaaaaaa",
+                "x": 100,
+                "y": 20,
+                "width": 80
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaa",
+                "x": 20,
+                "y": 20,
+                "width": 100
+              },
+              {
+                "text": "aaaaaaaaaa",
+                "x": 120,
+                "y": 20,
+                "width": 100
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The table is 200 wide and its place 160."
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaaaaaaaaa",
+                "x": 20,
+                "y": 20,
+                "width": 120
+              },
+              {
+                "text": "aaaaaaaaaaaaaaaaaaaa",
+                "x": 140,
+                "y": 20,
+                "width": 120
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaaaaaaaaa",
+                "x": 20,
+                "y": 20,
+                "width": 80
+              },
+              {
+                "text": "aaaaaaaaaaaaaaaaaaaa",
+                "x": 100,
+                "y": 20,
+                "width": 80
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Letters do not go under 0.6 of their size."
+    }
+  ]
+}

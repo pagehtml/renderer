@@ -1,0 +1,47 @@
+{
+  "rule": "ruby-draw",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaa"
+              },
+              {
+                "text": "bb cc"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaaa bb"
+              },
+              {
+                "text": "cc"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "Does the small text stand above the word, at half its size and in its color, though the file asks for another color?",
+      "right": "<ruby>ab<rt style=\"color: #cc0000\">c</rt></ruby>, with c in the color of ab.",
+      "wrong": "The c is red."
+    }
+  ]
+}

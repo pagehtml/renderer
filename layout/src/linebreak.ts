@@ -353,6 +353,13 @@ export function hangsAt(p: ParagraphSpec, shaper: Shaper, at: number, side: 'fir
 /** What stands at the end of a line that parts a word. */
 export const HYPHEN = '-';
 const SOFT = '\u00ad';
+/** The word around a place is all in capitals. */
+function inCapitals(text: string, at: number): boolean {
+  let a = at, e = at;
+  while (a > 0 && !/\s/.test(text[a - 1])) a--;
+  while (e < text.length && !/\s/.test(text[e])) e++;
+  return /\p{Lu}/u.test(text.slice(a, e)) && !/\p{Ll}/u.test(text.slice(a, e));
+}
 /** Its width after the text before `at`. */
 export const hyphenWidth = (p: ParagraphSpec, shaper: Shaper, at: number): number => shaper.width(HYPHEN, styleAt(p, Math.max(0, at - 1)));
 
@@ -435,7 +442,7 @@ export function itemize(p: ParagraphSpec, shaper: Shaper): Item[] {
   const word = (a: number, e: number) => {
     const places: number[] = [];
     for (const r of p.hyphens ?? []) if (r.end > a && r.start < e && !p.whole) places.push(...hyphenPlaces(text, Math.max(a, r.start), Math.min(e, r.end)));
-    if (places.length && p.hyphenLimit?.caps === false && /\p{Lu}/u.test(text.slice(a, e)) && !/\p{Ll}/u.test(text.slice(a, e))) places.length = 0;
+    if (places.length && p.hyphenLimit?.caps === false && inCapitals(text, places[0])) places.length = 0;
     if (p.eastern?.anyLetter || p.eastern?.anywhere) { apart(a, e); return; }
     const all = measure(p, shaper, a, e);
     if (!places.length) { if (p.breakWords && all > p.breakWords / 3) byLetter(a, e, all); else items.push({ type: 'box', width: all, start: a, end: e }); return; }
@@ -491,7 +498,7 @@ export function itemize(p: ParagraphSpec, shaper: Shaper): Item[] {
   for (const bk of breakOpportunities(text)) {
     if (p.readings && !bk.required && inReading(p, bk.position)) continue;
     // A soft hyphen is no place to break where the paragraph has none.
-    if (p.whole && text[bk.position - 1] === SOFT && !bk.required) continue;
+    if ((p.whole || (p.hyphenLimit?.caps === false && inCapitals(text, bk.position))) && text[bk.position - 1] === SOFT && !bk.required) continue;
     const seg = text.slice(last, bk.position);
     // The segment is a word followed by its trailing spaces, or a word ending in a maqaf/hyphen,
     // or a line ending in a forced break (<br>, kept in the text as "\n").

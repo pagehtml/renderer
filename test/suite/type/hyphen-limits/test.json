@@ -1,0 +1,126 @@
+{
+  "rule": "hyphen-limits",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaa bb",
+                "hyphen": true
+              },
+              {
+                "text": "cccccc",
+                "hyphen": false
+              },
+              {
+                "text": "dddddeeeeee",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaa bb",
+                "hyphen": true
+              },
+              {
+                "text": "cccccc ddddd",
+                "hyphen": true
+              },
+              {
+                "text": "eeeeee",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaa",
+                "hyphen": false
+              },
+              {
+                "text": "bbcc",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaa bb",
+                "hyphen": true
+              },
+              {
+                "text": "cc",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Without the first part the line lacks 40."
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaa",
+                "hyphen": false
+              },
+              {
+                "text": "BBCC",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaaa BB",
+                "hyphen": true
+              },
+              {
+                "text": "CC",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "rule": "areas-numbers",
+  "roles": [
+    "writer",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 b1"
+              },
+              {
+                "text": "1 x"
+              },
+              {
+                "text": "1 y"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c1 d1"
+              },
+              {
+                "text": "1 z"
+              },
+              {
+                "text": "1 w"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 b1"
+              },
+              {
+                "text": "1 x"
+              },
+              {
+                "text": "1 y"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c2 d2"
+              },
+              {
+                "text": "2 z"
+              },
+              {
+                "text": "2 w"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

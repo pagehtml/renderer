@@ -1,0 +1,216 @@
+{
+  "rule": "page-facing",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "A"
+              },
+              {
+                "text": "B"
+              },
+              {
+                "text": "C"
+              },
+              {
+                "text": "D"
+              },
+              {
+                "text": "E"
+              },
+              {
+                "text": "F"
+              },
+              {
+                "text": "G"
+              },
+              {
+                "text": "H"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "h"
+              },
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "o"
+              },
+              {
+                "text": "p"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              },
+              {
+                "text": "s"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "A"
+              },
+              {
+                "text": "B"
+              },
+              {
+                "text": "C"
+              },
+              {
+                "text": "D"
+              },
+              {
+                "text": "E"
+              },
+              {
+                "text": "F"
+              },
+              {
+                "text": "G"
+              },
+              {
+                "text": "H"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "h"
+              },
+              {
+                "text": "i"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "l"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "n"
+              },
+              {
+                "text": "o"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "p"
+              },
+              {
+                "text": "q"
+              },
+              {
+                "text": "r"
+              },
+              {
+                "text": "s"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The second page is one line short, since what comes next is kept whole. The third ends one line higher."
+    }
+  ]
+}

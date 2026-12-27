@@ -1,0 +1,187 @@
+{
+  "rule": "columns-notes",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 110,
+                "y": 20
+              },
+              {
+                "text": "1 xxxxxxxxxxxx",
+                "x": 20,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 110,
+                "y": 20
+              },
+              {
+                "text": "1",
+                "x": 20,
+                "y": 120,
+                "note": true
+              },
+              {
+                "text": "xxxxxxx",
+                "y": 140
+              },
+              {
+                "text": "xxxxx",
+                "y": 160
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "T"
+              },
+              {
+                "text": "T"
+              },
+              {
+                "text": "a"
+              },
+              {
+                "text": "h"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "i"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "l"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "n"
+              }
+            ]
+          },
+          {}
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "T"
+              },
+              {
+                "text": "a"
+              },
+              {
+                "text": "h"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "i"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "j"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "k"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "l"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "m"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "n"
+              },
+              {
+                "text": "o"
+              }
+            ]
+          },
+          {}
+        ]
+      }
+    }
+  ]
+}

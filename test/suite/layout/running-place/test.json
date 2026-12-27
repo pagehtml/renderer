@@ -1,0 +1,55 @@
+{
+  "rule": "running-place",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "name": "top-left",
+                "text": "ab",
+                "x": 20,
+                "y": 15
+              }
+            ],
+            "lines": [
+              {
+                "text": "e",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "name": "top-left",
+                "text": "cd",
+                "x": 20,
+                "y": 0
+              }
+            ],
+            "lines": [
+              {
+                "text": "e",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

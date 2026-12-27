@@ -1,0 +1,115 @@
+{
+  "rule": "hyphen-auto",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "rightIsOneOf": [
+        {
+          "pages": [
+            {
+              "lines": [
+                {
+                  "text": "aaaaaaa hyphena",
+                  "hyphen": true
+                },
+                {
+                  "text": "tion",
+                  "hyphen": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pages": [
+            {
+              "lines": [
+                {
+                  "text": "aaaaaaa hyphen",
+                  "hyphen": true
+                },
+                {
+                  "text": "ation",
+                  "hyphen": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pages": [
+            {
+              "lines": [
+                {
+                  "text": "aaaaaaa",
+                  "hyphen": false
+                },
+                {
+                  "text": "hyphenation",
+                  "hyphen": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa hyph",
+                "hyphen": true
+              },
+              {
+                "text": "enation",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa",
+                "hyphen": false
+              },
+              {
+                "text": "hyphenation",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa hyphen",
+                "hyphen": true
+              },
+              {
+                "text": "ation",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

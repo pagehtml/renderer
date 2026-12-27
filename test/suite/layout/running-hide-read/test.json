@@ -1,0 +1,51 @@
+{
+  "rule": "running-hide-read",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "reported": false,
+        "text": [
+          "a"
+        ],
+        "hidden": []
+      },
+      "wrong": {
+        "text": [],
+        "hidden": [
+          "a"
+        ]
+      }
+    }
+  ]
+}

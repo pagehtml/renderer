@@ -2390,7 +2390,19 @@ export class Layout {
       const text = open;
       if (open && has) {
         const c = streams.findIndex((s) => s.open), s = streams[c], one = this.tryLine(s.cur!.i, s.cur!.at, half).h;
-        banded = zero + AROUND_BAND * one;
+        // As low as the four lines, or as those there are when both end before that.
+        const full = zero + AROUND_BAND * one, all = streams.map((t) => ({ ...t, cur: t.cur && { ...t.cur, blocks: [...t.cur.blocks] } }));
+        banded = full;
+        while (all.some((t) => t.open)) {
+          const c = all[0].open && (!all[1].open || all[0].y + all[0].gap <= all[1].y + all[1].gap) ? 0 : 1, t = all[c], o = all[1 - c], y = t.y + t.gap, cur = t.cur!, st = this.style(cur.i);
+          const got = this.tryLine(cur.i, cur.at, (o.open || o.bottom > y + 0.01 ? half : W) - (st.insetLeft ?? 0) - (st.insetRight ?? 0));
+          if (y + got.h > Math.min(full, low) + 0.01) break;
+          t.y = t.bottom = y + got.h; t.gap = 0;
+          if (got.next) { cur.at = got.next; continue; }
+          t.prev = cur.i;
+          if (cur.blocks.length) { const j = cur.blocks.shift()!; t.gap = Math.max(this.style(cur.i).marginAfter, this.style(j).marginBefore); cur.i = j; cur.at = { item: 0, line: 0, streak: 0 }; } else { t.n++; enter(t); }
+          if (!all.some((x) => x.open)) banded = Math.max(...all.map((x) => x.bottom));
+        }
         my = banded + gap / 2;
       }
       let under = open ? Infinity : bottom;

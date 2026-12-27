@@ -1,0 +1,44 @@
+{
+  "rule": "drawing-art",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20,
+                "width": 40,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "save",
+      "file": "file-2.html",
+      "edit": {
+        "find": "c",
+        "insert": "d"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    }
+  ]
+}

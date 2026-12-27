@@ -1,0 +1,139 @@
+{
+  "rule": "opening-width",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee",
+                "x": 55
+              },
+              {
+                "text": "ffff gggg hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee",
+                "x": 60
+              },
+              {
+                "text": "ffff gggg hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 30
+              },
+              {
+                "text": "dddd eeee",
+                "x": 70
+              },
+              {
+                "text": "ffff gggg hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 30
+              },
+              {
+                "text": "dddd eeee",
+                "x": 60
+              },
+              {
+                "text": "ffff gggg hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa1 bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee",
+                "x": 60
+              },
+              {
+                "text": "1 x"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa1 bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee",
+                "x": 70
+              },
+              {
+                "text": "1 x"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

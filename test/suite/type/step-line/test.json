@@ -1,0 +1,47 @@
+{
+  "rule": "step-line",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "y": 20,
+                "height": 30,
+                "baseline": 38
+              },
+              {
+                "y": 50,
+                "height": 30
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "y": 20,
+                "height": 30,
+                "baseline": 43
+              },
+              {
+                "y": 50,
+                "height": 30
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

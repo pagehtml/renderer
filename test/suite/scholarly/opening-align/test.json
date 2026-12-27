@@ -1,0 +1,65 @@
+{
+  "rule": "opening-align",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "H",
+                "x": 20,
+                "y": 15
+              },
+              {
+                "text": "aa bb cc dd ee",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "ff gg hh",
+                "x": 40,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "H",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "aa bb cc dd ee",
+                "x": 40,
+                "y": 20
+              },
+              {
+                "text": "ff gg hh",
+                "x": 40,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "A large ל opens a paragraph in a box with `--pagehtml-opening-align: top`. Is its body, without the arm above it, as high as the letters of the first line beside it?",
+      "right": "It is: the height is that of ה.",
+      "wrong": "The top of the arm is at that height, and the letter is too low."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "rule": "font-source-ignored",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "why": "In the font Scripts digits are half as wide in Hebrew."
+    }
+  ]
+}

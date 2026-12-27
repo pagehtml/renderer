@@ -1,0 +1,85 @@
+{
+  "rule": "opening-not",
+  "roles": [
+    "paginator"
+  ],
+  "level": "is",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaa bbbb",
+                "x": 20
+              },
+              {
+                "text": "cccc dddd eeee",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaa bbbb",
+                "x": 20
+              },
+              {
+                "text": "cccc",
+                "x": 120
+              },
+              {
+                "text": "dddd eeee",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bb\tc dddd",
+                "x": 20
+              },
+              {
+                "text": "eeee ffff",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bb\tc dddd",
+                "x": 20
+              },
+              {
+                "text": "eeee ffff",
+                "x": 60
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

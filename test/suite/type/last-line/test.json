@@ -1,0 +1,42 @@
+{
+  "rule": "last-line",
+  "roles": [
+    "paginator"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a b c d e f g"
+              },
+              {
+                "text": "h i"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a b c d e f g h"
+              },
+              {
+                "text": "i"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The spaces that would fill the first line are 1.5 times their width, and not more."
+    }
+  ]
+}

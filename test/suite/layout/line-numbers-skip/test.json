@@ -1,0 +1,65 @@
+{
+  "rule": "line-numbers-skip",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "name": "line-number",
+                "text": "1",
+                "x": 0,
+                "y": 20
+              },
+              {
+                "name": "line-number",
+                "text": "2",
+                "x": 0,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "name": "line-number",
+                "text": "1",
+                "x": 0,
+                "y": 20
+              },
+              {
+                "name": "line-number",
+                "text": "2",
+                "x": 0,
+                "y": 40
+              },
+              {
+                "name": "line-number",
+                "text": "3",
+                "x": 0,
+                "y": 60
+              },
+              {
+                "name": "line-number",
+                "text": "4",
+                "x": 0,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

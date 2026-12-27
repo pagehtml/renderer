@@ -1,0 +1,117 @@
+{
+  "rule": "note-columns",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 b2",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 160,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 110,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 b2",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 140,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 20,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 b2",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 160,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 105,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1 b2",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 160,
+                "note": true
+              },
+              {
+                "text": "2 y",
+                "x": 100,
+                "y": 160,
+                "note": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

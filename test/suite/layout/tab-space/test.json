@@ -1,0 +1,50 @@
+{
+  "rule": "tab-space",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "is",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "a b"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a\tb"
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 30
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "width": 90
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

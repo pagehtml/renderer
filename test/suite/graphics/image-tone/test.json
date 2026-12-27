@@ -1,0 +1,40 @@
+{
+  "rule": "image-tone",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20,
+                "width": 40,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "With `filter: grayscale(1); opacity: 0.5` on an image with a red border, is the border gray and pale too?",
+      "right": "Image and border are gray, and pale.",
+      "wrong": "The border is red."
+    }
+  ]
+}

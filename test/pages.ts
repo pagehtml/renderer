@@ -1,14 +1,14 @@
 // Holds the engine and the built @pagehtml/renderer against the tests of the standard that ask for pages, and runs the examples of its README.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Api } from '../renderer/src/types';
-import { unlike, type Json } from './compare';
+import { rulesIn, unlike, type Json } from './compare';
 import { pagesOf } from './describe';
 
-/** `dir`: the built package. `SUITE`: the tests of the core. `modules`: where what the package needs is installed. */
+/** `dir`: the built package. `SUITE`: the tests of the standard, a folder for each module. `modules`: where what the package needs is installed. */
 export async function runPages(dir: string, SUITE: string, modules: string): Promise<{ bad: string[]; ran: string }> {
   const bad: string[] = [], tmp = mkdtempSync(join(tmpdir(), 'pagehtml-renderer-')), at = join(tmp, 'node_modules/@pagehtml/renderer');
   // As it is installed: beside what it needs, and with none of the source near it.
@@ -16,7 +16,7 @@ export async function runPages(dir: string, SUITE: string, modules: string): Pro
   for (const d of Object.keys((JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { dependencies: object }).dependencies)) copyWithNeeds(modules, d, join(tmp, 'node_modules'));
   const api = (await import(pathToFileURL(join(at, 'node.js')).href)) as Api;
   let engine = 0, built = 0;
-  for (const rule of readdirSync(SUITE)) {
+  for (const rule of rulesIn(SUITE)) {
     const file = (f: string) => readFileSync(join(SUITE, rule, f), 'utf8');
     for (const [i, t] of (JSON.parse(file('test.json')).tests as Record<string, any>[]).entries()) {
       if (t.kind !== 'pages') continue;
@@ -31,7 +31,7 @@ export async function runPages(dir: string, SUITE: string, modules: string): Pro
     }
   }
   const examples = [...readFileSync(join(dir, 'README.md'), 'utf8').matchAll(/```js example\n([^]*?)```/g)].map((m) => m[1]);
-  writeFileSync(join(tmp, 'book.page.html'), readFileSync(join(SUITE, 'note-place/file.html')));
+  writeFileSync(join(tmp, 'book.page.html'), readFileSync(join(SUITE, 'core/note-place/file.html')));
   examples.forEach((code, i) => { const f = join(tmp, `${i}.mjs`); writeFileSync(f, code); try { execFileSync('node', [f], { cwd: tmp, encoding: 'utf8', stdio: 'pipe' }); } catch (e) { bad.push(`example ${i + 1}: ${(e as { stderr?: string }).stderr?.slice(0, 600)}`); } });
   try { const said = execFileSync('node', [join(at, 'cli.js'), 'book.page.html', 'out.page.html'], { cwd: tmp, encoding: 'utf8' }); if (!/: 1 page\n$/.test(said) || !readFileSync(join(tmp, 'out.page.html'), 'utf8').includes('data-pagehtml-renderer')) bad.push(`the command says: ${said}`); } catch (e) { bad.push(`the command: ${(e as { stderr?: string }).stderr?.slice(0, 600)}`); }
   rmSync(tmp, { recursive: true, force: true });

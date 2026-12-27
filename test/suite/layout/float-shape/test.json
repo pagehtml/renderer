@@ -1,0 +1,132 @@
+{
+  "rule": "float-shape",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 40
+              }
+            ],
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 60,
+                "y": 40
+              },
+              {
+                "text": "c",
+                "x": 60,
+                "y": 60
+              },
+              {
+                "text": "d",
+                "x": 20,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 40
+              }
+            ],
+            "lines": [
+              {
+                "text": "a",
+                "x": 60,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 60,
+                "y": 40
+              },
+              {
+                "text": "c",
+                "x": 60,
+                "y": 60
+              },
+              {
+                "text": "d",
+                "x": 20,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 60,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 60,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 60,
+                "y": 40
+              },
+              {
+                "text": "c",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The shape is 40 wide at the top of the first line, and 20 at the top of the second."
+    }
+  ]
+}

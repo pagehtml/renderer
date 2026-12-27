@@ -1,0 +1,52 @@
+{
+  "rule": "page-name-width",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa"
+              },
+              {
+                "text": "bbbbbbb"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa bbbbbbb"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa bbbbbbb"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "aaaaaaa bbbbbbb"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

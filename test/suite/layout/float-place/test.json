@@ -1,0 +1,97 @@
+{
+  "rule": "float-place",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20
+              },
+              {
+                "x": 60,
+                "y": 20
+              }
+            ],
+            "lines": [
+              {
+                "text": "a",
+                "x": 100,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20
+              },
+              {
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20
+              },
+              {
+                "x": 20,
+                "y": 60
+              },
+              {
+                "x": 160,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 20
+              },
+              {
+                "x": 20,
+                "y": 60
+              },
+              {
+                "x": 160,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The third has room beside the first, and may not stand higher than the second."
+    }
+  ]
+}

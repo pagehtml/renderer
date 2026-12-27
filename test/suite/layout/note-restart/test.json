@@ -1,0 +1,67 @@
+{
+  "rule": "note-restart",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "1 x"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b1 c*"
+              },
+              {
+                "text": "1 y"
+              },
+              {
+                "text": "* z"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1"
+              },
+              {
+                "text": "1 x"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b2 c*"
+              },
+              {
+                "text": "2 y"
+              },
+              {
+                "text": "* z"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

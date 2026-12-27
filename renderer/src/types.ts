@@ -11,6 +11,8 @@ export interface Line {
   baseline: number;
   /** It is of a footnote. */
   note?: true;
+  /** By how many degrees the line is turned, clockwise. Its box is then the one it takes on the sheet, and `baseline` is as before the turn. */
+  turned?: number;
 }
 export interface Page {
   /** The number that is printed on it, or would be. */

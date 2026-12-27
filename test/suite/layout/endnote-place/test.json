@@ -1,0 +1,119 @@
+{
+  "rule": "endnote-place",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "noteLine": false,
+            "lines": [
+              {
+                "text": "a1",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 40
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a1",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "b",
+                "x": 20,
+                "y": 40
+              },
+              {
+                "text": "1 x",
+                "note": true,
+                "y": 160
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "reported": true,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "1 x",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-3.html",
+      "right": {
+        "text": [
+          "a1",
+          "1 x",
+          "b"
+        ],
+        "notes": []
+      },
+      "wrong": {
+        "text": [
+          "a1",
+          "b"
+        ],
+        "notes": [
+          {
+            "id": "e"
+          }
+        ]
+      }
+    }
+  ]
+}

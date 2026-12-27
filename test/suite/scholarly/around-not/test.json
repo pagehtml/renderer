@@ -1,0 +1,71 @@
+{
+  "rule": "around-not",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "x12",
+                "x": 20,
+                "y": 20
+              },
+              {
+                "text": "t",
+                "y": 40
+              },
+              {
+                "text": "a",
+                "x": 20,
+                "y": 180,
+                "note": true
+              },
+              {
+                "text": "A",
+                "x": 205,
+                "y": 180,
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "A",
+                "x": 205,
+                "y": 20,
+                "note": true
+              },
+              {
+                "text": "x12",
+                "x": 20,
+                "y": 45
+              },
+              {
+                "text": "t",
+                "y": 65
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

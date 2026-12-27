@@ -1,0 +1,52 @@
+{
+  "rule": "media-skip",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "reported": false,
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 20,
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "reported": false,
+        "text": [
+          "a"
+        ],
+        "hidden": []
+      },
+      "wrong": {
+        "hidden": [
+          "a"
+        ]
+      }
+    }
+  ]
+}

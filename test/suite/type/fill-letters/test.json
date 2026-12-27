@@ -1,0 +1,131 @@
+{
+  "rule": "fill-letters",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 62.86
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 105.71
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 148.57
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 63.33
+                  },
+                  {
+                    "text": "ccc",
+                    "x": 106.67
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 150
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "eeeeeeeeeeeeeeee",
+                    "x": 20
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The 10 that are left are shared after 14 letters and spaces."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 40
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "سلام",
+                    "width": 130
+                  },
+                  {
+                    "text": "ab"
+                  }
+                ]
+              },
+              {}
+            ]
+          }
+        ]
+      },
+      "why": "Letters that join get no room."
+    }
+  ]
+}

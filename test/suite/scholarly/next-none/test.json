@@ -1,0 +1,118 @@
+{
+  "rule": "next-none",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "b"
+              },
+              {
+                "text": "c"
+              },
+              {
+                "text": "d"
+              },
+              {
+                "text": "e"
+              },
+              {
+                "text": "f"
+              },
+              {
+                "text": "g"
+              },
+              {
+                "text": "h"
+              }
+            ],
+            "boxes": [
+              {
+                "text": "i"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "i"
+              }
+            ],
+            "boxes": []
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "i"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": []
+          },
+          {
+            "boxes": [
+              {
+                "text": "b"
+              }
+            ]
+          },
+          {
+            "boxes": []
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "b"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "b"
+              }
+            ]
+          },
+          {
+            "boxes": []
+          }
+        ]
+      }
+    }
+  ]
+}

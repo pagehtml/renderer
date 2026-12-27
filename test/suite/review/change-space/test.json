@@ -1,0 +1,71 @@
+{
+  "rule": "change-space",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a b c"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a b  c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "save",
+      "file": "file-2.html",
+      "edit": {
+        "do": "reject"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a  b"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

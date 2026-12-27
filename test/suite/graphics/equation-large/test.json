@@ -1,0 +1,92 @@
+{
+  "rule": "equation-large",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 40,
+                "width": 11.6
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 40,
+                "width": 6.6
+              }
+            ]
+          }
+        ]
+      },
+      "why": "Of full size the lower number is 10 wide, and in a line of text half of that. The line of the fraction goes 0.8 past each side."
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 40,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 95
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "x": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

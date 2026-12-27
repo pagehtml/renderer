@@ -1,0 +1,35 @@
+{
+  "rule": "equation-font",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "images": [
+              {
+                "width": 10
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "images": [
+              {
+                "width": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

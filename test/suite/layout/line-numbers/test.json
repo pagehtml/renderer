@@ -1,0 +1,121 @@
+{
+  "rule": "line-numbers",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "name": "line-number",
+                "text": "4",
+                "x": 0,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "name": "line-number",
+                "text": "2",
+                "x": 0,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "1"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "1"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "1"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "1"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "1"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

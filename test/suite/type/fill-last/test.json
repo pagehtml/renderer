@@ -1,0 +1,207 @@
+{
+  "rule": "fill-last",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 150
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "ccc",
+                    "x": 20
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 150
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "words": [
+                  {
+                    "text": "aaa",
+                    "x": 20
+                  },
+                  {
+                    "text": "bbb",
+                    "x": 60
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "text": "ccc",
+                    "x": 20
+                  },
+                  {
+                    "text": "ddd",
+                    "x": 60
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbb",
+                "x": 65,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbb",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-3.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaa",
+                "x": 20
+              },
+              {
+                "text": "bbbbbbbbbbb",
+                "x": 20
+              },
+              {
+                "text": "ccccccccccc",
+                "x": 20
+              },
+              {
+                "text": "ddddddddddd",
+                "x": 20
+              },
+              {
+                "text": "eeeeeeeeeee",
+                "x": 20
+              },
+              {
+                "text": "fffffffffff",
+                "x": 20
+              },
+              {
+                "text": "ggggggggggg",
+                "x": 20
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "hhhhhhhhhhh",
+                "x": 20
+              },
+              {
+                "text": "iiiiiiiiiii",
+                "x": 45
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaaaaa",
+                "x": 20
+              },
+              {
+                "text": "bbbbbbbbbbb",
+                "x": 20
+              },
+              {
+                "text": "ccccccccccc",
+                "x": 20
+              },
+              {
+                "text": "ddddddddddd",
+                "x": 20
+              },
+              {
+                "text": "eeeeeeeeeee",
+                "x": 20
+              },
+              {
+                "text": "fffffffffff",
+                "x": 20
+              },
+              {
+                "text": "ggggggggggg",
+                "x": 45
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "hhhhhhhhhhh",
+                "x": 20
+              },
+              {
+                "text": "iiiiiiiiiii",
+                "x": 45
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

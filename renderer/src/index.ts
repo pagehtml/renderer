@@ -5,7 +5,7 @@ import { fontFormatOf } from '../../document/src/fonts';
 import { readHtml } from '../../document/src/parse';
 import { withoutCode } from '../../document/src/code';
 import { ownFonts } from '../../document/src/fonts';
-import { Geometry, hasBrotliDecoder, RunningHeads, setBrotliDecoder, sfntToWoff, woff2ToSfnt } from '../../layout/src/index';
+import { Geometry, hasBrotliDecoder, holdsFloats, RunningHeads, setBrotliDecoder, sfntToWoff, turnedBox, woff2ToSfnt } from '../../layout/src/index';
 import { laidOut, NO_BROTLI, notDoneIn, textOf } from './laid';
 import type { Api, Line } from './types';
 
@@ -22,10 +22,13 @@ export const paginate: Api['paginate'] = (file, options = {}) => {
   const laid = laidOut(textOf(file), options), { r, layout } = laid, { doc } = layout, heads = new RunningHeads(layout, r.page), geo = new Geometry(layout);
   const pages = layout.pages.map((_, k) => {
     const page = layout.pageAt(k), at = heads.contentOrigin(k), { width, height } = heads.size(k), notes = new Set((page.notes ?? []).map((s) => s.block));
-    const lines = geo.linesOfPage(k).map((pl): Line => {
+    const whole = heads.turn(k);
+    const lines = geo.linesOfPage(k).filter((pl) => pl.seen !== 0 && !holdsFloats(doc.get(pl.block), pl.line)).map((pl): Line => {
       const its = geo.piecesOf(pl).filter((p) => !p.space && p.width > 0), left = its.length ? Math.min(...its.map((p) => p.x)) : pl.left, right = its.length ? Math.max(...its.map((p) => p.x + p.width)) + (pl.hyphen?.width ?? 0) : left;
-      return { text: seen(doc.get(pl.block).text.slice(pl.line.start, pl.line.end)), x: at.left + left, y: at.top + pl.y, width: right - left, height: pl.height, baseline: at.top + pl.y + pl.baseline, ...(notes.has(pl.block) ? { note: true as const } : {}) };
-    }).sort((a, b) => a.y - b.y || a.x - b.x);
+      // A line on its side is told by the box it takes on the sheet.
+      const own = turnedBox(pl.turn, { x: left, y: pl.y, width: right - left, height: pl.height }), box = turnedBox(whole, { ...own, x: at.left + own.x, y: at.top + own.y }), turned = ((whole?.deg ?? 0) + (pl.turn?.deg ?? 0)) % 360;
+      return { text: seen(doc.get(pl.block).text.slice(pl.line.start, pl.line.end)), ...box, baseline: at.top + pl.y + pl.baseline, ...(turned ? { turned } : {}), ...(notes.has(pl.block) ? { note: true as const } : {}) };
+    }).sort((a, b) => (Math.abs(a.y - b.y) > 0.05 ? a.y - b.y : a.x - b.x));
     return { number: layout.pageNumber(k), side: layout.isRight(k) ? ('right' as const) : ('left' as const), width, height, lines, margins: heads.boxes(k).map((b) => ({ name: b.name, text: b.text.trim() })) };
   });
   const headings = doc.blocks.flatMap((b, i) => { const level = /^h([1-6])$/.exec(b.type)?.[1]; return level && layout.lines(i).length ? [{ text: seen(b.text), level: Number(level), page: geo.pageOfLine(b.id, 0) }] : []; });

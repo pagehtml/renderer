@@ -1,0 +1,57 @@
+{
+  "rule": "table-fit-what",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaa",
+                "x": 36,
+                "y": 20,
+                "width": 64,
+                "height": 16
+              },
+              {
+                "text": "aaaaaaaa",
+                "x": 116,
+                "y": 20,
+                "width": 64,
+                "height": 16
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaaaaaa",
+                "x": 40,
+                "y": 20,
+                "width": 64,
+                "height": 20
+              },
+              {
+                "text": "aaaaaaaa",
+                "x": 120,
+                "y": 20,
+                "width": 64,
+                "height": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

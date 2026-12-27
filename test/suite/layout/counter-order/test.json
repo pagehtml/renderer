@@ -1,0 +1,69 @@
+{
+  "rule": "counter-order",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "marker": {
+                  "text": "1"
+                }
+              },
+              {
+                "marker": {
+                  "text": "2"
+                }
+              },
+              {
+                "marker": {
+                  "text": "9"
+                }
+              },
+              {
+                "marker": {
+                  "text": "10"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "marker": {
+                  "text": "1"
+                }
+              },
+              {
+                "marker": {
+                  "text": "1"
+                }
+              },
+              {
+                "marker": {
+                  "text": "11"
+                }
+              },
+              {
+                "marker": {
+                  "text": "12"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

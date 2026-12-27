@@ -1,0 +1,73 @@
+{
+  "rule": "grid-place",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "baseline": 38
+              },
+              {
+                "baseline": 68
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "baseline": 38
+              },
+              {
+                "baseline": 78
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "baseline": 33
+              },
+              {
+                "baseline": 53
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "baseline": 33
+              },
+              {
+                "baseline": 63
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

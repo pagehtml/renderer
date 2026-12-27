@@ -1,0 +1,45 @@
+{
+  "rule": "hyphen-none",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa",
+                "hyphen": false
+              },
+              {
+                "text": "bbbbbbbbcccccc",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa bbbbbbbb",
+                "hyphen": true
+              },
+              {
+                "text": "cccccc",
+                "hyphen": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

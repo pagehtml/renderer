@@ -1,0 +1,42 @@
+{
+  "rule": "last-line-limits",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa bbbb cccc"
+              },
+              {
+                "text": "dd"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaaa bbbb"
+              },
+              {
+                "text": "cccc dd"
+              }
+            ]
+          }
+        ]
+      },
+      "why": "The one space of the first line would be eight times its width."
+    }
+  ]
+}

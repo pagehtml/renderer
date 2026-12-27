@@ -1,0 +1,91 @@
+{
+  "rule": "leaf-number",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "א ע״א"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "א ע״ב"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "ב ע״א"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "ב ע״ב"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "ג ע״א"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "א"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "ב"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "ג"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "ד"
+              }
+            ]
+          },
+          {
+            "boxes": [
+              {
+                "text": "ה"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

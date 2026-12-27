@@ -1,0 +1,101 @@
+{
+  "rule": "opening-word",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee",
+                "x": 60
+              },
+              {
+                "text": "ffff gggg hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee ffff",
+                "x": 20
+              },
+              {
+                "text": "gggg hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee",
+                "x": 60
+              },
+              {
+                "text": "ffff gggg",
+                "x": 60
+              },
+              {
+                "text": "hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "aaa bbbb cccc",
+                "x": 20
+              },
+              {
+                "text": "dddd eeee ffff",
+                "x": 20
+              },
+              {
+                "text": "gggg hhhh",
+                "x": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

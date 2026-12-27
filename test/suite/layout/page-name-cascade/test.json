@@ -1,0 +1,141 @@
+{
+  "rule": "page-name-cascade",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 30
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 50
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 30
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pages",
+      "file": "file-2.html",
+      "right": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 60
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 30
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "lines": [
+              {
+                "text": "a",
+                "x": 20,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "b",
+                "x": 20,
+                "y": 30
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "text": "c",
+                "x": 20,
+                "y": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

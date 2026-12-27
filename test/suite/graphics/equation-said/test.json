@@ -1,0 +1,64 @@
+{
+  "rule": "equation-said",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "pages",
+      "file": "file.html",
+      "right": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "a (1+2)/2"
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "pages": [
+          {
+            "boxes": [
+              {
+                "text": "a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "a (1+2)/2"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a 1+22"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-3.html",
+      "right": {
+        "text": [
+          "a three halves"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a (1+2)/2"
+        ]
+      }
+    }
+  ]
+}
