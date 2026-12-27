@@ -2843,20 +2843,35 @@ export class Layout {
         const pageTop = !slices.length;
         if (flow.floats.length) { const w = this.tables.widths(T); top = flow.clear(top, w.x, w.x + w.width); }
         bare = false;
-        // The notes the table's lines on this page call start on this page: the room the
-        // table gets shrinks by what they need, until both fit (or nothing less can go).
+        // The notes the table's lines on this page call start on this page. Less room holds fewer
+        // lines, and those call no more notes: the table gets the most room in which both fit.
         const saved = { n: items.length, whole, lastMin };
-        let room = H - top - need();
-        let frag: ReturnType<Tables['fragment']> = null;
-        for (let attempt = 0; attempt < 24; attempt++) {
+        let frag = null as ReturnType<Tables['fragment']>;
+        /** What of the table goes in `room`, and how far it and the notes it calls run past the page; null when nothing does. */
+        const tryRoom = (room: number): number | null => {
           items.length = saved.n; whole = saved.whole; lastMin = saved.lastMin;
           frag = this.tables.fragment(T, group, cut, room, H, pageTop);
-          if (!frag) break;
+          if (!frag) return null;
           for (const part of frag.parts) if (!part.repeat) callNotes(part.block, part.from, part.to);
-          const over = top + frag.height + need() - H;
-          if (over <= 0) break;
+          return top + frag.height + need() - H;
+        };
+        const room = H - top - need();
+        const over = tryRoom(room);
+        if (over !== null && over > 0) {
+          // Halved between what fits (`lo`) and what does not (`hi`), as a later row may be all that calls the note.
           // From the height taken, not the room given: the columns may end well above it.
-          room = Math.min(room, frag.height) - over;
+          let lo = 0, hi = Math.min(room, frag!.height), best: number | undefined;
+          for (let r = hi - over; ; r = (lo + hi) / 2) {
+            const o = tryRoom(r);
+            if (o !== null && o > 0) hi = Math.min(r, frag!.height);
+            else { lo = r; if (o !== null) best = r; }
+            if (hi - lo <= 1 / TABLE_CUT) break;
+          }
+          const at = best ?? Math.min(lo, hi);
+          tryRoom(at);
+          // To the last bit: all that the notes of these lines leave.
+          const all = H - top - need();
+          if (best !== undefined && all > at && (tryRoom(all) ?? 1) > 0) tryRoom(at);
         }
         if (!frag) {
           // Nothing of the table fits under what stands here: the best place before it.

@@ -298,7 +298,8 @@ export class Tables {
    * groups go while they fit; a group that does not fit goes to the next page if it fits on
    * one, and otherwise breaks where the room ends: each of its cells keeps the lines that end
    * above that cut, as the group is laid out on one long page, and the next page goes on from
-   * the highest line left over. The rows of `thead` stand again on top of each page the table
+   * the highest line left over. When only padding is past the cut, the group ends there, and
+   * nothing of it goes on. The rows of `thead` stand again on top of each page the table
    * goes on to. Null when nothing fits and the page has something above.
    */
   fragment(t: TablePos, group: number, cut: number | undefined, room: number, full: number, pageTop: boolean): Fragment | null {
@@ -306,8 +307,8 @@ export class Tables {
     const EPS = 1e-6;
     const parts: Part[] = [];
     const boxes: CellPiece[] = [];
-    // The decorated cells of rows a..b, cut to lo..hi (px from the top of row a), moved by shift.
-    const cellsOf = (a: number, b: number, lo: number, hi: number, shift: number, repeat?: true) => {
+    // The decorated cells of rows a..b, cut to lo..hi (px from the top of row a), moved by shift. `ends`: they end at hi, and nothing of them goes on.
+    const cellsOf = (a: number, b: number, lo: number, hi: number, shift: number, repeat?: true, ends?: true) => {
       for (const r of this.decorated(t)) {
         if (r.row < a || r.row > b) continue;
         const top = this.rowFrom(t, a, r.row) + r.y, bottom = top + r.height;
@@ -317,7 +318,7 @@ export class Tables {
         if (r.cell.border) piece.border = r.cell.border;
         if (r.cell.background) piece.background = r.cell.background;
         if (top < lo - EPS) piece.openTop = true;
-        if (bottom > hi + EPS) piece.openBottom = true;
+        if (bottom > hi + EPS && !ends) piece.openBottom = true;
         if (r.nested) piece.root = t.id;
         if (repeat) piece.repeat = true;
         boxes.push(piece);
@@ -365,7 +366,11 @@ export class Tables {
         fit = all.filter((p) => p.bottom <= C + EPS);
       }
       for (const p of fit) for (const q of p.parts) parts.push({ ...q, y: q.y + shift });
-      if (fit.length === all.length) { cellsOf(g.start, g.end, S, Infinity, shift); cursor += gH - S + vs; placed = true; continue; }
+      if (fit.length === all.length) {
+        // All its lines are in: what does not fit is the padding under them, which gives way, and not a height that is written.
+        if (C + EPS >= this.rowFrom(t, g.start, g.end) + (t.rowMin?.[g.end] ?? 0)) { cellsOf(g.start, g.end, S, C, shift, undefined, true); cursor += C - S + vs; placed = true; continue; }
+        cellsOf(g.start, g.end, S, Infinity, shift); cursor += gH - S + vs; placed = true; continue;
+      }
       cellsOf(g.start, g.end, S, C, shift);
       return { parts, height: cursor + C - S + vs, next: { group: k, cut: C }, boxes };
     }
