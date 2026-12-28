@@ -83,7 +83,7 @@ export function blockElement(doc: Doc, layout: Layout, lines: PlacedLine[]): HTM
     const own = st.markerInside || st.markerTail !== undefined, look = b.format!.markerStyle ?? (st.markerInside ? f : undefined);
     mk.className = `pp-marker${own && !look ? ' own' : ''}${look ? ' styled' : ''}`;
     mk.dataset.marker = own ? m.text : st.marker;
-    mk.style.cssText = `line-height:${first.height}px;font-family:${[...f.fontFamily, ...fallback].map((x) => `"${x}"`).join(', ')};font-size:${f.fontSize}px;font-weight:${f.fontWeight};font-kerning:${f.fontKerning}${f.letterSpacing && !look ? `;letter-spacing:${f.letterSpacing}px` : ''}`;
+    mk.style.cssText = `line-height:${first.height}px;font-family:${[...(inHebrewDigits(f.fontFamily, m.text, m.text, 0, f.lang) ?? f.fontFamily), ...fallback].map((x) => `"${x}"`).join(', ')};font-size:${f.fontSize}px;font-weight:${f.fontWeight};font-kerning:${f.fontKerning}${f.letterSpacing && !look ? `;letter-spacing:${f.letterSpacing}px` : ''}`;
     if (st.markerInside) { mk.style.left = `${m.x - (layout.style(bi).insetLeft ?? 0) - (first.dx ?? 0)}px`; mk.style.right = 'auto'; }
     if (look) {
       // Digits with no letter before them take the script of the language, as the engine measured them.
@@ -92,7 +92,7 @@ export function blockElement(doc: Doc, layout: Layout, lines: PlacedLine[]): HTM
       inner.className = 'pp-mk';
       if (look.lang) inner.lang = look.lang;
       inner.dataset.marker = m.text;
-      inner.style.cssText = `line-height:0;font-family:${[...look.fontFamily, ...fallback].map((x) => `"${x}"`).join(', ')};font-size:${look.fontSize}px;font-weight:${look.fontWeight};font-style:${look.fontStyle};font-kerning:${look.fontKerning};color:${look.color}${look.letterSpacing ? `;letter-spacing:${look.letterSpacing}px` : ''}`;
+      inner.style.cssText = `line-height:0;font-family:${[...(inHebrewDigits(look.fontFamily, m.text, m.text, 0, look.lang) ?? look.fontFamily), ...fallback].map((x) => `"${x}"`).join(', ')};font-size:${look.fontSize}px;font-weight:${look.fontWeight};font-style:${look.fontStyle};font-kerning:${look.fontKerning};color:${look.color}${look.letterSpacing ? `;letter-spacing:${look.letterSpacing}px` : ''}`;
       mk.appendChild(inner);
     }
     el.appendChild(mk);
@@ -292,7 +292,11 @@ const st = layout.style(bi);
     // and the engine do not. The text stays the same for copy and find.
     const part = b.text.slice(from, to);
     const pieces = s.fontKerning === 'none' ? [part] : part.split(/(?<=[A-Za-z\u00c0-\u024f]) | (?=[A-Za-z\u00c0-\u024f])/);
-    if (pieces.length === 1) appendDigitsInContext(span, part, b.text, from, b.text[from - 1] === '\t' || (lastTab >= 0 && box !== el && box.firstChild === null), !!s.stretch);
+    // With a font apart for the digits of Hebrew text, digits of other text go back to the font's own.
+    const he = inHebrewDigits(s.fontFamily, part, b.text, from, s.lang);
+    if (he) span.style.fontFamily = fam(he);
+    if (he) appendPlainDigits(span, part, b.text, from, s.lang, fam(s.fontFamily));
+    else if (pieces.length === 1) appendDigitsInContext(span, part, b.text, from, b.text[from - 1] === '\t' || (lastTab >= 0 && box !== el && box.firstChild === null), !!s.stretch);
     else pieces.forEach((piece, i) => {
       if (i > 0) { const sp = document.createElement('span'); sp.className = 'pp-sp'; sp.textContent = ' '; span.appendChild(sp); }
       if (piece) appendText(span, piece);
@@ -371,6 +375,32 @@ export function floatElement(f: PlacedFloat, layout: Layout): HTMLElement {
 export function lineTail(text: string, pl: PlacedLine): string {
   const next = pl.line.last ? '' : text[pl.line.end] ?? '';
   return next === ' ' || next === '\n' ? next : '';
+}
+
+/** The same where digitsApart draws the digits of Hebrew text: each other number is put back in the font itself. */
+function appendPlainDigits(span: HTMLElement, part: string, text: string, at: number, lang: string | undefined, plain: string) {
+  let last = 0;
+  for (const m of part.matchAll(/[0-9]+(?:[.,:/][0-9]+)*/g)) {
+    if (ofHebrew(text, at + m.index!, lang)) continue;
+    if (m.index! > last) appendText(span, part.slice(last, m.index));
+    const d = document.createElement('span');
+    d.lang = 'en';
+    d.style.fontFamily = plain;
+    d.textContent = m[0];
+    span.appendChild(d);
+    last = m.index! + m[0].length;
+  }
+  if (last < part.length) appendText(span, part.slice(last));
+}
+const ofHebrew = (text: string, at: number, lang: string | undefined) => (contextScript(text, at) ?? langScript(lang || 'he')) === 'Hebr';
+
+/** The font of each family's digits for Hebrew text, by its name in small letters: only where the browser does not choose them (digits.ts). */
+export const digitsApart = new Map<string, string>();
+/** The families with those fonts before them, when a digit in `part` (at `at` in `text`) takes the Hebrew script; else null. */
+export function inHebrewDigits(families: string[], part: string, text = part, at = 0, lang?: string): string[] | null {
+  if (!digitsApart.size || langScript(lang || 'he') !== 'Hebr' || !families.some((f) => digitsApart.has(f.toLowerCase()))) return null;
+  for (const m of part.matchAll(/[0-9]+/g)) if (ofHebrew(text, at + m.index!, lang)) return families.flatMap((f) => { const own = digitsApart.get(f.toLowerCase()); return own ? [own, f] : [f]; });
+  return null;
 }
 
 /**

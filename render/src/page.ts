@@ -2,7 +2,7 @@ import { langScript, scriptOf, type PageBox as BoxPiece, type PlacedBox } from '
 import { borderArt } from '../../document/src/borderart';
 import { linesCss, linesOf } from '../../document/src/letters';
 import { linesDrawn } from '../../document/src/model';
-import { joinLetters, smallCaps } from './line';
+import { inHebrewDigits, joinLetters, smallCaps } from './line';
 
 /** The page box and where the content box sits inside its margins, px. */
 export interface PageBox { width: number; height: number; top: number; left: number }
@@ -40,9 +40,10 @@ export function noteRuleElement(top: number, width: number, dir: 'rtl' | 'ltr', 
 export function marginBoxElement(b: PlacedBox, fallback: string[]): HTMLElement {
   const el = document.createElement('div');
   el.className = 'pp-line pp-head';
+  el.dataset.box = b.name;
   el.dir = b.dir;
   const s = b.style;
-  const fam = [...s.fontFamily, ...fallback].map((x) => `"${x}"`).join(', ');
+  const fam = [...(inHebrewDigits(s.fontFamily, b.text, b.text, 0, s.lang) ?? s.fontFamily), ...fallback].map((x) => `"${x}"`).join(', ');
   el.style.cssText = `position:absolute;left:${b.x}px;top:${b.top}px;line-height:${b.height}px;font-family:${fam};font-size:${s.fontSize}px;font-weight:${s.fontWeight};font-style:${s.fontStyle};font-kerning:${s.fontKerning === 'none' ? 'none' : 'normal'};${s.letterSpacing ? `letter-spacing:${s.letterSpacing}px;` : ''}${s.shadow ? `text-shadow:${s.shadow};` : ''}${s.stroke ? `-webkit-text-stroke:${s.stroke};` : ''}color:${s.color}${s.caps ? `;${s.caps === 'upper' ? 'text-transform:uppercase' : ''}` : ''}${linesDrawn(s) === 'none' ? '' : `;${linesCss(linesOf(linesDrawn(s))).join(';')}`}`;
   // Text with no letter (a page number) takes the script of its language, as the engine measured it.
   if (!scriptOf(b.text.codePointAt(0) ?? 0)) { const ctx = langScript(s.lang || 'he'); if (ctx) el.dataset.ctx = ctx; }

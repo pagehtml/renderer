@@ -49,7 +49,7 @@ In a browser, fonts that are packed as WOFF2 need a Brotli decoder, which you gi
 
 ## What it does not do
 
-- It makes no PDF: for that there is [@pagehtml/pdf](https://www.npmjs.com/package/@pagehtml/pdf). It does not print either. A browser that prints a file with the renderer in it prints only the page that is on the screen.
+- It makes no PDF: for that there is [@pagehtml/pdf](https://www.npmjs.com/package/@pagehtml/pdf). A file that `embed` made can be printed from the browser, by its button or by the browser's own menu, with every page on a sheet of its own size; the browser can save that as a PDF. Safari gives all the sheets one size. What `show` shows is not printed so: only what is on the screen.
 - It edits nothing. To read or change a file, use [@pagehtml/document](https://www.npmjs.com/package/@pagehtml/document).
 - It is one way to lay out PageHTML. The standard leaves some choices open, such as which of two good places to break a line, so another program may differ there and still be right.
 

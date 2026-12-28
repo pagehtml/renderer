@@ -140,11 +140,17 @@ export function laySmall(main: Layout, blocks: Omit<Block, 'id' | 'version'>[], 
   let height = 0;
   const layout = new Layout(doc, main.styleOf, { width, height: TALL, ...(place ? { paperOf: () => place(height) } : {}) }, main.shaper, main.breaking, main.resolver);
   layout.paginate();
-  const page = layout.pages[0];
+  height = tallOf(layout);
+  return { layout, geo: new Geometry(layout), height };
+}
+/** How far down what is on the first page reaches. */
+export function tallOf(layout: Layout): number {
+  const { doc, pages: [page] } = layout;
+  let height = 0;
   for (const c of layout.boxesOf(page)) height = Math.max(height, c.y + c.height);
   for (const f of layout.floatsOf(page)) height = Math.max(height, f.y + f.box.height);
   for (const s of page.slices) { const i = doc.indexOf(s.block); height = Math.max(height, s.y + layout.span(i, s.from, s.to) + (doc.blocks[i].cell ? 0 : layout.style(i).marginAfter)); }
-  return { layout, geo: new Geometry(layout), height };
+  return height;
 }
 
 export class RunningHeads {
@@ -278,6 +284,13 @@ export class RunningHeads {
 
   /** The color of page k's paper, where the file says one. */
   paper(k: number): string | undefined { return this.kind(k).background; }
+
+  /** Where a running element this tall stands in a box of page k, px from the page's corner, and the margin it is in. */
+  headAt(k: number, name: MarginBoxName, tall: number): { x: number; y: number; width: number; top: number; height: number } {
+    const kind = this.kind(k), m = marginsOf(kind), { width: W, height: H } = this.size(k), box = kind.boxes.find((b) => b.name === name), head = name.startsWith('top');
+    const a = box ? areaOf(box, m, H) : { top: head ? 0 : H - m.bottom, height: head ? m.top : m.bottom };
+    return { x: m.left, y: box ? at(box, a.top, a.height, tall) : a.top + (a.height - tall) / 2, width: W - m.left - m.right, top: head ? 0 : H - m.bottom, height: head ? m.top : m.bottom };
+  }
 
   /** The running elements in the margin boxes of page k. */
   elements(k: number): PlacedElement[] {

@@ -53,7 +53,8 @@ export function holds(doc: Doc, from: number, what: number, blockOf: (id: string
 function fieldText(layout: Layout, b: Block, r: Run, anchors: ReturnType<typeof anchorsOf>, geo: Geometry, before: Map<Run, string>): string | undefined {
   const { target, style, what } = r.ref!, clean = cleanNumbers(layout.doc);
   if (what === 'count') return undefined;
-  if (what === 'all') return formatCounter(layout.pages.length, style, clean);
+  if (what === 'all') return formatCounter(layout.stands?.count ?? layout.pages.length, style, clean);
+  if (r.ref!.what === 'string') return layout.stands?.string(target, r.ref!.which) || undefined;
   if (what === 'text') {
     const at = anchors.get(target)?.block;
     // A text cannot hold itself, not by way of another either.

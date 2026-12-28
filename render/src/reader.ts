@@ -6,6 +6,7 @@ import { hrefIn } from '../../document/src/marks';
 import { saidOf } from '../../document/src/image';
 import { Geometry, pageOfTarget, type Layout, type RunningHeads } from '../../layout/src/index';
 import { RENDER_CSS } from './line';
+import { PRINT_CSS, printable } from './print';
 import { drawPage, PageView } from './view';
 
 export type ViewMode = 'scroll' | 'single' | 'spread';
@@ -92,7 +93,7 @@ export class Reader {
     const he = this.rtl;
     this.root = host.attachShadow({ mode: 'open' });
     const style = document.createElement('style');
-    style.textContent = CSS + RENDER_CSS;
+    style.textContent = CSS + RENDER_CSS + PRINT_CSS;
     const bar = el('div', 'pp-bar');
     bar.dir = he ? 'rtl' : 'ltr';
     const tocBtn = button(he ? 'תוכן העניינים' : 'Contents', () => this.toggleToc());
@@ -137,7 +138,10 @@ export class Reader {
     this.about.append(head, what, all, button(he ? 'סגירה' : 'Close', () => { this.toggleAbout(false); aboutBtn.focus(); }));
     const titleEl = el('span', 'pp-title');
     titleEl.textContent = title;
-    bar.append(tocBtn, titleEl, this.prev, this.input, this.of, this.next, this.range, this.select, aboutBtn);
+    // A frame that shows a file may not be allowed to open the window of the browser, and its button would do nothing.
+    const prints = window === window.top && typeof print === 'function' ? [button(he ? 'הדפסה' : 'Print', () => print())] : [];
+    for (const b of prints) { b.className = 'pp-print'; b.title = he ? 'הדפסה, או שמירה כ־PDF בחלון ההדפסה של הדפדפן' : 'Print, or save as PDF in the browser’s print window'; }
+    bar.append(tocBtn, titleEl, this.prev, this.input, this.of, this.next, this.range, this.select, ...prints, aboutBtn);
     this.area = el('div', 'pp-area');
     this.scroller = el('div', 'pp-scroller');
     this.stage = el('div', 'pp-stage');
@@ -148,6 +152,9 @@ export class Reader {
     this.toc.dir = he ? 'rtl' : 'ltr';
     this.toc.style[he ? 'right' : 'left'] = '0';
     this.root.append(style, bar, this.area, this.toc, this.about);
+    // The name a browser gives to the PDF.
+    if (title && !document.title) document.title = title;
+    printable(this.root, layout, this.geo, heads);
     this.buildToc();
     this.view = new PageView(this.scroller, layout, heads, this.geo);
     this.scroller.addEventListener('scroll', () => {

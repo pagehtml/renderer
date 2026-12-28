@@ -56,6 +56,25 @@ export function loadFace(src: FaceSource): Face {
   return { ...file, upem: face.upem / (src.sizeAdjust ?? 1) };
 }
 
+/** The OpenType features of the letters (GSUB) that a file has: `liga`, `onum`, `ss01`. */
+const forms = new WeakMap<Uint8Array, ReadonlySet<string>>();
+export function formsOf(face: Face): ReadonlySet<string> {
+  const had = forms.get(face.data);
+  if (had) return had;
+  const out = new Set<string>(), v = new DataView(face.data.buffer, face.data.byteOffset, face.data.byteLength), tag = (at: number) => String.fromCharCode(v.getUint8(at), v.getUint8(at + 1), v.getUint8(at + 2), v.getUint8(at + 3));
+  try {
+    const first = tag(0) === 'ttcf' ? v.getUint32(12) : 0;
+    for (let i = 0, n = v.getUint16(first + 4); i < n; i++) {
+      const at = first + 12 + i * 16;
+      if (tag(at) !== 'GSUB') continue;
+      const gsub = v.getUint32(at + 8), list = gsub + v.getUint16(gsub + 6);
+      for (let k = 0, m = v.getUint16(list); k < m; k++) out.add(tag(list + 2 + k * 6));
+    }
+  } catch { /* a table that is cut short: what was read of it */ }
+  forms.set(face.data, out);
+  return out;
+}
+
 /**
  * One family made of several faces split by unicode-range (as @fontsource ships
  * Hebrew and Latin apart). As in CSS Fonts 4, a later face wins where ranges overlap.

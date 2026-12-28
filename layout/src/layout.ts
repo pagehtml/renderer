@@ -360,6 +360,8 @@ function hyphensOf(b: Block, st: { hyphens?: 'auto' | 'none' }): Pick<ParagraphS
 export class Layout {
   private broken = new Map<number, BrokenBlock>();
   pages: Page[] = [];
+  /** It is written in the margin of a page of another document (a running head): what its fields say comes from there. */
+  stands?: { number: number; count: number; string(name: string, which: 'first' | 'start' | 'last' | 'first-except'): string };
   stats = { breakMs: 0, blocksBroken: 0, paginateMs: 0, pagesMade: 0, aroundMissed: 0 };
 
   constructor(
@@ -1636,6 +1638,7 @@ export class Layout {
   get renumbers(): boolean { return this.numbered.length > 0 || !!this.page.counted; }
   /** The number of page k. */
   pageNumber(k: number): number {
+    if (this.stands) return this.stands.number;
     for (let j = this.numbered.length - 1; j >= 0; j--) {
       const { id, n } = this.numbered[j], p = this.pageOfBlock(id);
       if (p <= k) return n + k - p;

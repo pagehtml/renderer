@@ -193,6 +193,8 @@ export class PageView {
   private off(h: { el: HTMLElement; x: number; y: number; at: { x: number; y: number } }) { const r = h.el.getBoundingClientRect(); return { x: r.left + h.x * this.scale - h.at.x, y: r.top + h.y * this.scale - h.at.y }; }
   /** The scale at which the pages, or a pair of them, fill a width. */
   fit(width: number): number { return width / (this.widest * (this.pairs ? 2 : 1) + this.room); }
+  /** The scale at which the tallest page is as high as this. */
+  fitHeight(height: number): number { return height / Math.max(1, ...(this.tops ? this.layout.pages.map((_, k) => this.heads.size(k).height) : [pageSize(this.heads.setup).height])); }
   /** The first of the pages that stand beside page k: of a pair, the first page is alone. */
   private rowStart(k: number): number { return this.pairs && k > 0 && !this.layout.opensPair(k) ? k - 1 : k; }
   private onScroll = () => { if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.update(); }); };
@@ -219,10 +221,20 @@ export class PageView {
   private get step(): number { return pageSize(this.heads.setup).height * this.scale + this.gap; }
 
   /** Top of page k in the scrolling box, px. */
-  pageTop(k: number): number { return this.tops?.[k] ?? this.gap + k * this.step; }
+  pageTop(k: number): number { return this.around.top + (this.tops?.[k] ?? this.gap + k * this.step); }
+  private around = { top: 0, bottom: 0 };
+  /** Empty room over the first page and under the last, px of the screen. */
+  makeRoom(around: { top: number; bottom: number }) {
+    if (around.top === this.around.top && around.bottom === this.around.bottom) return;
+    this.around = { ...around };
+    this.resize();
+    for (const [k, el] of this.drawn) this.stand(k, el);
+    this.update();
+  }
 
   /** The page at this height of the scrolling box: the gap under a page is the page's. Not held to the pages there are. */
   private pageUnder(y: number): number {
+    y -= this.around.top;
     if (!this.tops) return Math.floor((y - this.gap) / this.step);
     let a = 0, z = this.tops.length - 1;
     while (a < z) { const m = (a + z + 1) >> 1; if (this.tops[m] <= y) a = m; else z = m - 1; }
@@ -234,7 +246,7 @@ export class PageView {
     const n = this.layout.pages.length;
     const top = this.scroller.scrollTop, bottom = top + this.scroller.clientHeight;
     const from = this.rowStart(Math.max(0, this.pageUnder(top)));
-    const to = Math.min(n, this.tops ? this.pageUnder(bottom) + 1 : Math.ceil((bottom - this.gap) / this.step));
+    const to = Math.min(n, this.tops ? this.pageUnder(bottom) + 1 : Math.ceil((bottom - this.around.top - this.gap) / this.step));
     return [from, Math.max(from, to)];
   }
 
@@ -262,8 +274,10 @@ export class PageView {
       this.tops = [...tops, top + deep * scale + this.gap];
     }
     this.sizer.style.width = `${(this.widest * (pairs ? 2 : 1) + this.room) * scale}px`;
+    // For whoever keeps the sides of the box clear.
+    this.scroller.style.setProperty('--pp-wide', this.sizer.style.width);
     const over = (this.cards?.count ?? 0) - n;
-    this.sizer.style.height = `${this.pageTop(n) + (over > 0 ? over * (this.heads.size(n - 1).height + this.gap) * scale : 0)}px`;
+    this.sizer.style.height = `${this.pageTop(n) + (over > 0 ? over * (this.heads.size(n - 1).height + this.gap) * scale : 0) + this.around.bottom}px`;
   }
 
   /** Draw the pages in sight and their neighbours; take away the others. */
@@ -285,14 +299,19 @@ export class PageView {
     }
   }
 
+  /** The corner of page k in the box that holds the pages, px. */
+  placeOf(k: number): { left: number; top: number } {
+    const { scale, pairs } = this, free = this.widest - (this.tops ? this.heads.size(k).width : this.widest);
+    // Of a pair, each touches the fold.
+    return { left: ((this.cards?.side === 'left' ? this.room : 0) + (pairs ? (this.layout.isRight(k) ? this.widest : free) : free / 2)) * scale, top: this.pageTop(k) };
+  }
+
   /** Where page k stands, and its size. */
   private stand(k: number, el: HTMLElement) {
-    const { scale, pairs } = this;
+    const { scale } = this, { left, top } = this.placeOf(k);
     el.style.position = 'absolute';
-    el.style.top = `${this.pageTop(k)}px`;
-    // Of a pair, each touches the fold.
-    const free = this.widest - (this.tops ? this.heads.size(k).width : this.widest);
-    el.style.left = `${((this.cards?.side === 'left' ? this.room : 0) + (pairs ? (this.layout.isRight(k) ? this.widest : free) : free / 2)) * scale}px`;
+    el.style.top = `${top}px`;
+    el.style.left = `${left}px`;
     el.style.transform = scale !== 1 ? `scale(${scale})` : '';
     el.style.transformOrigin = scale !== 1 ? '0 0' : '';
   }

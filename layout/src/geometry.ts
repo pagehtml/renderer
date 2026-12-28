@@ -329,10 +329,19 @@ export class Geometry {
     if (next) return leading(next);
     const rtl = this.layout.doc.get(pl.block).dir === 'rtl';
     const right = pl.left + pl.units.reduce((s, u) => s + u.width, 0);
-    // Past the line's last unit (the space the break took): the line's end edge.
-    if (pl.units.length && offset > pl.line.start) return rtl ? pl.left : right;
+    // Past the line's last unit: after the spaces that end the line, which are not drawn.
+    if (offset > pl.line.start) return pl.units.length ? this.pastEnd(pl, offset, rtl ? pl.left : right) : this.pastEnd(pl, offset, rtl ? right : pl.left);
     // An empty line, or before the first unit.
     return rtl ? right : pl.left;
+  }
+
+  /** `edge`, moved by the spaces between the end of a line and an offset past it, and no farther than the room of the line: whoever types a space sees that it is there. */
+  private pastEnd(pl: PlacedLine, offset: number, edge: number): number {
+    const i = this.layout.doc.indexOf(pl.block), b = this.layout.doc.blocks[i], dx = pl.dx ?? 0, para = this.layout.paragraph(i, pl.dx);
+    let add = 0;
+    for (let k = pl.line.end; k < offset && (b.text[k] === ' ' || b.text[k] === '\u00a0'); k++) add += spaceWidth(para, this.layout.shaper, k);
+    const from = (this.layout.style(i).insetLeft ?? 0) + dx + (pl.line.room?.left ?? 0);
+    return b.dir === 'rtl' ? Math.min(edge, Math.max(from, edge - add)) : Math.max(edge, Math.min(from + (pl.line.room?.width ?? this.layout.width(i, dx)), edge + add));
   }
 
   /**
@@ -351,6 +360,12 @@ export class Geometry {
         const d = Math.abs(edge - x);
         if (d < dist - 1e-6 || (d < dist + 1e-6 && !own && u.rtl === base)) { dist = d; best = pos; own = u.rtl === base; }
       }
+    }
+    // In the spaces that end the paragraph, or past them: after them, where the End key goes.
+    const { text } = this.layout.doc.get(pl.block), last = pl.line.end;
+    if (best.offset === last && best.side === 'after' && last < text.length && /^[ \u00a0]+$/.test(text.slice(last))) {
+      const edge = this.xOf(pl, last, 'after'), far = this.xOf(pl, text.length);
+      if (Math.abs(far - edge) > 1e-6 && (x - (edge + far) / 2) * Math.sign(far - edge) >= 0) return { block: pl.block, offset: text.length, side: 'after' };
     }
     return best;
   }
