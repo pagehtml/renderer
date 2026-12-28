@@ -8,8 +8,8 @@ import { parse, parseFragment, serialize, serializeOuter } from 'parse5';
 import { topRules } from './css';
 import type { HtmlNode } from './html';
 import type { Block, Doc, InlineStyle } from './model';
-import type { ContentPart } from './page';
-import { refWrap, type Ref } from './fields';
+import type { ContentPart, CounterStyle } from './page';
+import { refCss, refWrap, type Ref } from './fields';
 import { familyCss } from './styles';
 import { mainTree, writeDoc } from './serialize';
 import type { Element } from './style';
@@ -109,6 +109,25 @@ export function withWatermark(html: string, box: string | null): string {
   top.childNodes = ((top.childNodes ?? []) as Node[]).filter((n) => !mark(n));
   const rest = serialize(top as never);
   return box === null ? rest : box + (rest.trim() || '<p style="margin: 0; font-size: 1px; line-height: 1px"><br></p>');
+}
+
+/** What a running head holds, with its numbers of pages in another form, or with the string `chapter` before each number of a page: null for
+    none. `ours`: the strings that are numbers of chapters, which go. */
+export function withNumbers(html: string, to: { style?: (what: 'page' | 'pages') => CounterStyle; chapter?: string | null; ours?: ReadonlySet<string> }): string {
+  const top = parseFragment(html) as unknown as Node;
+  const walk = (n: Node) => {
+    n.childNodes = ((n.childNodes ?? []) as Node[]).flatMap((c) => {
+      const css = attr(c, 'style') ?? '', page = /(?:^|;)\s*content:\s*counter\((page|pages)\b/.exec(css)?.[1] as 'page' | 'pages' | undefined, string = /(?:^|;)\s*content:\s*string\(\s*([^\s,)]+)/.exec(css)?.[1];
+      if (to.chapter !== undefined && string !== undefined && to.ours?.has(string)) return [];
+      if (!page) { walk(c); return [c]; }
+      if (to.style) c.attrs!.find((a) => a.name === 'style')!.value = css.replace(/((?:^|;)\s*content:\s*)counter\([^)]*\)/, (_all, before: string) => before + refCss({ target: '', style: to.style!(page), what: page === 'page' ? 'here' : 'all' }));
+      if (!to.chapter || page !== 'page') return [c];
+      const said = (parseFragment(`<span style="${refWrap({ target: to.chapter, style: 'decimal', what: 'string', which: 'first' }).attrs.find((a) => a.name === 'style')!.value}">1</span>`) as unknown as Node).childNodes![0] as Node;
+      return [said, c];
+    });
+  };
+  walk(top);
+  return serialize(top as never);
 }
 
 /** The element of a running head, with other content; a new one, with its rules, when there is none of that name; null takes it out. */
