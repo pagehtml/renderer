@@ -2,11 +2,13 @@
 // previous and next, the page number out of the total, the view), three views (continuous scroll, one page, two pages side
 // by side as in an open book), a side panel with the headings, keyboard and touch. It shows pages the layout already made: it
 // never changes a line or a page.
+import { directionIn } from '../../document/src/direction';
 import { hrefIn } from '../../document/src/marks';
 import { saidOf } from '../../document/src/image';
 import { Geometry, pageOfTarget, type Layout, type RunningHeads } from '../../layout/src/index';
 import { RENDER_CSS } from './line';
 import { PRINT_CSS, printable } from './print';
+import { readerWords } from './reader-words';
 import { drawPage, PageView } from './view';
 
 export type ViewMode = 'scroll' | 'single' | 'spread';
@@ -16,6 +18,8 @@ const BAR = 44;
 export const OUT = /^(?:https?:\/\/|mailto:|tel:)/i;
 const unescaped = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 const NARROW = 720;
+/** The sign of PageHTML (brand/pagehtml/color.svg), for the tab of a browser: of the window that shows the file, and not written in the file. */
+export const SIGN = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="#0E8F86" d="M212 96H812V560L512 690 212 560z"/><path fill="#17324D" d="M212 656L512 786 812 656V928H212z"/></svg>';
 /** What this renderer is made of, with the licences: node/self-part.ts puts it here. */
 declare const __PP_NOTICES: string | undefined;
 
@@ -86,25 +90,26 @@ export class Reader {
   private select: HTMLSelectElement;
   private headings: { id: number; text: string; level: number; page: number; el: HTMLAnchorElement }[] = [];
 
-  constructor(host: HTMLElement, readonly layout: Layout, readonly heads: RunningHeads, title: string) {
+  constructor(host: HTMLElement, readonly layout: Layout, readonly heads: RunningHeads, title: string, lang = '') {
     this.geo = new Geometry(layout);
     const blocks = layout.doc.blocks;
     this.rtl = blocks.filter((b) => b.dir === 'rtl').length * 2 >= blocks.length;
-    const he = this.rtl;
+    const right = this.rtl, say = readerWords(lang, right);
     this.root = host.attachShadow({ mode: 'open' });
     const style = document.createElement('style');
     style.textContent = CSS + RENDER_CSS + PRINT_CSS;
     const bar = el('div', 'pp-bar');
-    bar.dir = he ? 'rtl' : 'ltr';
-    const tocBtn = button(he ? 'תוכן העניינים' : 'Contents', () => this.toggleToc());
-    tocBtn.setAttribute('aria-label', he ? 'תוכן העניינים' : 'Contents');
-    this.prev = button(he ? '→' : '←', () => this.step(-1));
-    this.prev.setAttribute('aria-label', he ? 'הקודם' : 'Previous');
-    this.next = button(he ? '←' : '→', () => this.step(1));
-    this.next.setAttribute('aria-label', he ? 'הבא' : 'Next');
+    bar.dir = right ? 'rtl' : 'ltr';
+    bar.lang = say.lang;
+    const tocBtn = button(say.contents, () => this.toggleToc());
+    tocBtn.setAttribute('aria-label', say.contents);
+    this.prev = button(right ? '→' : '←', () => this.step(-1));
+    this.prev.setAttribute('aria-label', say.previous);
+    this.next = button(right ? '←' : '→', () => this.step(1));
+    this.next.setAttribute('aria-label', say.next);
     this.input = document.createElement('input');
     this.input.inputMode = 'numeric';
-    this.input.setAttribute('aria-label', he ? 'עמוד' : 'Page');
+    this.input.setAttribute('aria-label', say.page);
     this.input.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (e.key === 'Enter') this.jumpTo(this.input.value);
@@ -113,34 +118,35 @@ export class Reader {
     this.of = el('span', 'pp-of');
     this.range = el('span', 'pp-range');
     this.select = document.createElement('select');
-    this.select.setAttribute('aria-label', he ? 'תצוגה' : 'View');
-    for (const [v, t] of [['scroll', he ? 'גלילה' : 'Scroll'], ['single', he ? 'עמוד' : 'Page'], ['spread', he ? 'זוג עמודים' : 'Two pages']] as const) {
+    this.select.setAttribute('aria-label', say.view);
+    for (const [v, t] of [['scroll', say.scroll], ['single', say.page], ['spread', say.pair]] as const) {
       const o = document.createElement('option');
       o.value = v;
       o.textContent = t;
       this.select.appendChild(o);
     }
     this.select.addEventListener('change', () => this.setMode(this.select.value as ViewMode));
-    const says = he ? 'אודות ורישיונות' : 'About and licences', aboutBtn = button('ⓘ', () => this.toggleAbout());
+    const says = say.about, aboutBtn = button('ⓘ', () => this.toggleAbout());
     aboutBtn.setAttribute('aria-label', says);
     aboutBtn.title = says;
     // Of the renderer, and not of the document: it is on none of its pages.
     this.about = el('div', 'pp-about');
     this.about.hidden = true;
     this.about.tabIndex = -1;
-    this.about.dir = he ? 'rtl' : 'ltr';
+    this.about.dir = directionIn(say.lang);
+    this.about.lang = say.lang;
     this.about.setAttribute('role', 'dialog');
     this.about.setAttribute('aria-label', says);
     const head = el('h2', ''), what = el('p', ''), all = el('pre', '');
     head.textContent = says;
-    what.textContent = he ? 'המסמך מוצג במציג של PageHTML, מאת Yechiel Ben David, שנמצא בתוך הקובץ. אלה הרישיונות שלו ושל הרכיבים שבו:' : 'This document is shown by the PageHTML renderer, by Yechiel Ben David, which is in the file itself. These are its licence and those of what it is made with:';
+    what.textContent = say.aboutText;
     all.textContent = typeof __PP_NOTICES === 'string' ? __PP_NOTICES : '';
-    this.about.append(head, what, all, button(he ? 'סגירה' : 'Close', () => { this.toggleAbout(false); aboutBtn.focus(); }));
+    this.about.append(head, what, all, button(say.close, () => { this.toggleAbout(false); aboutBtn.focus(); }));
     const titleEl = el('span', 'pp-title');
     titleEl.textContent = title;
     // A frame that shows a file may not be allowed to open the window of the browser, and its button would do nothing.
-    const prints = window === window.top && typeof print === 'function' ? [button(he ? 'הדפסה' : 'Print', () => print())] : [];
-    for (const b of prints) { b.className = 'pp-print'; b.title = he ? 'הדפסה, או שמירה כ־PDF בחלון ההדפסה של הדפדפן' : 'Print, or save as PDF in the browser’s print window'; }
+    const prints = window === window.top && typeof print === 'function' ? [button(say.print, () => print())] : [];
+    for (const b of prints) { b.className = 'pp-print'; b.title = say.printHint; }
     bar.append(tocBtn, titleEl, this.prev, this.input, this.of, this.next, this.range, this.select, ...prints, aboutBtn);
     this.area = el('div', 'pp-area');
     this.scroller = el('div', 'pp-scroller');
@@ -149,11 +155,16 @@ export class Reader {
     this.area.append(this.scroller, this.stage);
     this.toc = el('nav', 'pp-toc');
     this.toc.hidden = true;
-    this.toc.dir = he ? 'rtl' : 'ltr';
-    this.toc.style[he ? 'right' : 'left'] = '0';
+    this.toc.dir = right ? 'rtl' : 'ltr';
+    this.toc.style[right ? 'right' : 'left'] = '0';
     this.root.append(style, bar, this.area, this.toc, this.about);
     // The name a browser gives to the PDF.
     if (title && !document.title) document.title = title;
+    if (!document.querySelector('link[rel~="icon"]')) {
+      const icon = document.createElement('link');
+      icon.rel = 'icon'; icon.type = 'image/svg+xml'; icon.href = `data:image/svg+xml,${encodeURIComponent(SIGN)}`;
+      document.head.append(icon);
+    }
     printable(this.root, layout, this.geo, heads);
     this.buildToc();
     this.view = new PageView(this.scroller, layout, heads, this.geo);

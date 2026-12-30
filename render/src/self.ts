@@ -76,6 +76,6 @@ export async function startSelf(): Promise<SelfResult> {
   // The title: the file's <title>, else its first heading.
   const title = document.title || doc.blocks.find((b) => /^h[1-6]$/.test(b.type))?.text || '';
   document.body.replaceChildren(host);
-  const reader = new Reader(host, layout, heads, title);
+  const reader = new Reader(host, layout, heads, title, document.documentElement.lang);
   return { layout, reader, restored, ms: { read: tRead, layout: tLayout } };
 }

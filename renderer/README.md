@@ -10,7 +10,7 @@ Makes the pages of a [PageHTML](https://pagehtml.org) file: breaks its lines, la
 npx @pagehtml/renderer book.page.html out.page.html
 ```
 
-`out.page.html` opens in any browser as pages, with no network and nothing to install. It stays a PageHTML file, and can go on being edited. The renderer adds about half a megabyte to it.
+`out.page.html` opens in any browser as pages, with no network and nothing to install. It stays a PageHTML file, and can go on being edited. The renderer adds about half a megabyte to it. Its bar speaks the language of the document in Hebrew, English, Arabic, German, Spanish, French, Portuguese and Russian, and English for any other.
 
 The same from a program:
 
