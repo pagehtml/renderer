@@ -1,14 +1,13 @@
 {
   "name": "@pagehtml/renderer",
   "private": true,
-  "version": "0.1.5",
+  "version": "0.1.7",
   "description": "Makes the pages of a PageHTML file: where every line stands, and a file that shows them in any browser",
   "license": "Apache-2.0",
   "type": "module",
   "dependencies": {
     "bidi-js": "^1.1.0",
     "fflate": "^0.8.2",
-    "harfbuzzjs": "^1.6.4",
     "linebreak": "^2.2.0",
     "parse5": "^8.1.1"
   }

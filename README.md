@@ -30,7 +30,7 @@ This builds the packages into `renderer/dist` and `topdf/dist`, checks the types
 
 ## The standard is not this program
 
-PageHTML is an open standard, and anyone may write another renderer. What a file means is in [the text](https://pagehtml.org/1/core/), and where this program does otherwise, the program is wrong.
+PageHTML is an open format, and anyone may write another renderer. What a file means is in [the text](https://pagehtml.org/1/core/), and where this program does otherwise, the program is wrong.
 
 ## Comments
 

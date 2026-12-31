@@ -1,6 +1,6 @@
 // What this package gives and takes. The build puts this file, as it is, at the head of index.d.ts, so it imports nothing.
 
-/** A font for a file that carries none. */
+/** A font to measure with, in place of the one that a file with none is given. */
 export interface Font {
   family: string;
   /** The bytes of a WOFF2, WOFF or TrueType file. */
@@ -58,7 +58,9 @@ export interface Pdf {
 }
 
 export interface Api {
-  /** The PDF of a file. Runs nothing in it. The same file gives the same bytes. */
+  /** The PDF of a file. Runs nothing in it. The same file gives the same bytes.
+   * @throws NoFontError when it has fonts and none can be read, or when there is no text in it, such as when it is images alone
+   * @throws Error when something in `print` is not of its form, or there is `x4` with no `profile` */
   toPdf(file: Uint8Array | string, options?: Options): Promise<Pdf>;
   /** How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, give one before `toPdf`. */
   useBrotli(decode: (data: Uint8Array) => Uint8Array): void;

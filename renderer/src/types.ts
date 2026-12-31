@@ -39,7 +39,7 @@ export interface Pagination {
   /** What in the file was not done as it is written, in words for a developer. */
   notDone: string[];
 }
-/** A font for a file that carries none. */
+/** A font to measure with, in place of the one that a file with none is given. */
 export interface Font {
   family: string;
   /** The bytes of a WOFF2, WOFF or TrueType file. */
@@ -53,11 +53,15 @@ export interface Options {
 }
 
 export interface Api {
-  /** Where every line of a file stands. Runs nothing in it. */
+  /** Where every line of a file stands. Runs nothing in it.
+   * @throws NoFontError when it has fonts and none can be read, or when there is no text in it, such as when it is images alone */
   paginate(file: Uint8Array | string, options?: Options): Pagination;
-  /** The file with a renderer in it: any browser then shows its pages, with no network and nothing to install. One that is there is replaced. */
+  /** Makes a PageHTML file of content: the same document with a renderer in it, so that any browser shows its pages with no network. A renderer that is there is replaced. Content with no fonts is given Noto Serif.
+   * @throws NoFontError as `paginate` does
+   * @throws Error when there is no `</body>` in it, or when a WOFF2 font needs `useBrotli` */
   embed(file: Uint8Array | string): string;
-  /** In a browser: shows the pages of a file in a frame of its own, which is put in `place`. */
+  /** In a browser: shows the pages of a file in a frame of its own, which is put in `place`.
+   * @throws NoFontError and Error, as `embed` does */
   show(place: Element, file: Uint8Array | string): HTMLIFrameElement;
   /** How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, give one before `paginate` or `embed`. */
   useBrotli(decode: (data: Uint8Array) => Uint8Array): void;

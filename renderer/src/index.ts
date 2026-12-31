@@ -4,8 +4,8 @@ import { CHECKPOINTS_TYPE, PART_END, PART_START, toBase64, withoutPart, type Emb
 import { fontFormatOf } from '../../document/src/fonts';
 import { readHtml } from '../../document/src/parse';
 import { withoutCode } from '../../document/src/code';
-import { ownFonts } from '../../document/src/fonts';
 import { Geometry, hasBrotliDecoder, holdsFloats, RunningHeads, setBrotliDecoder, sfntToWoff, turnedBox, woff2ToSfnt } from '../../layout/src/index';
+import { fontsIn, withSomeFont } from './fonts';
 import { laidOut, NO_BROTLI, notDoneIn, textOf } from './laid';
 import type { Api, Line } from './types';
 
@@ -37,9 +37,9 @@ export const paginate: Api['paginate'] = (file, options = {}) => {
 
 export const embed: Api['embed'] = (file) => {
   if (typeof __PAGEHTML_PART !== 'string') throw new Error('the renderer is put in by the build: use the built package');
-  let html = withoutPart(textOf(file));
+  let html = withSomeFont(withoutPart(textOf(file)));
   // A renderer in a file has no Brotli of its own, so it cannot read WOFF2: a copy as WOFF comes after such a font.
-  const own = ownFonts(readHtml(html).tree), is = (a: EmbeddedFont, b: EmbeddedFont) => a.family === b.family && a.weight === b.weight && a.style === b.style && a.unicodeRange === b.unicodeRange;
+  const own = fontsIn(readHtml(html)), is = (a: EmbeddedFont, b: EmbeddedFont) => a.family === b.family && a.weight === b.weight && a.style === b.style && a.unicodeRange === b.unicodeRange;
   if (!hasBrotliDecoder() && own.some((f, i) => fontFormatOf(f.data) === 'woff2' && !own.some((g, j) => j > i && is(f, g)))) throw new Error(`a font of the file cannot be read: ${NO_BROTLI}`);
   const copies = own.filter((f, i) => fontFormatOf(f.data) === 'woff2' && !own.some((g, j) => j > i && is(f, g))).map((f) => `@font-face { font-family: ${JSON.stringify(f.family)}; font-weight: ${f.weight}; font-style: ${f.style}; src: url(data:font/woff;base64,${toBase64(sfntToWoff(woff2ToSfnt(f.data)))}) format("woff");${f.unicodeRange ? ` unicode-range: ${f.unicodeRange};` : ''}${f.sizeAdjust ? ` size-adjust: ${+(f.sizeAdjust * 100).toFixed(4)}%;` : ''} }`);
   if (copies.length) html = before(html, 'head', `<style>${copies.join('\n')}</style>`);

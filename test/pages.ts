@@ -31,7 +31,7 @@ export async function runPages(dir: string, SUITE: string, modules: string): Pro
     }
   }
   const examples = [...readFileSync(join(dir, 'README.md'), 'utf8').matchAll(/```js example\n([^]*?)```/g)].map((m) => m[1]);
-  writeFileSync(join(tmp, 'book.page.html'), readFileSync(join(SUITE, 'core/note-place/file.html')));
+  for (const f of ['book.html', 'book.page.html']) writeFileSync(join(tmp, f), readFileSync(join(SUITE, 'core/note-place/file.html')));
   examples.forEach((code, i) => { const f = join(tmp, `${i}.mjs`); writeFileSync(f, code); try { execFileSync('node', [f], { cwd: tmp, encoding: 'utf8', stdio: 'pipe' }); } catch (e) { bad.push(`example ${i + 1}: ${(e as { stderr?: string }).stderr?.slice(0, 600)}`); } });
   try { const said = execFileSync('node', [join(at, 'cli.js'), 'book.page.html', 'out.page.html'], { cwd: tmp, encoding: 'utf8' }); if (!/: 1 page\n$/.test(said) || !readFileSync(join(tmp, 'out.page.html'), 'utf8').includes('data-pagehtml-renderer')) bad.push(`the command says: ${said}`); } catch (e) { bad.push(`the command: ${(e as { stderr?: string }).stderr?.slice(0, 600)}`); }
   rmSync(tmp, { recursive: true, force: true });

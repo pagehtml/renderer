@@ -3,6 +3,8 @@
 import { build } from 'esbuild';
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { defaultFonts, FONTS_NOTICE } from '../../renderer/node/fonts';
+import { buildHarfbuzz, HARFBUZZ_NOTICE, harfbuzzBeside } from '../../renderer/node/harfbuzz';
 
 const HERE = join(import.meta.dirname, '..'), OUT = join(HERE, 'dist');
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8')) as Record<string, unknown>;
@@ -13,16 +15,18 @@ export async function buildToPdf(): Promise<{ dir: string; bytes: number }> {
   rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
   await build({
     bundle: true, format: 'esm', target: 'es2022', legalComments: 'none', logLevel: 'warning', absWorkingDir: HERE, minifySyntax: true, splitting: true, chunkNames: 'pages-[hash]',
-    entryPoints: { index: 'src/index.ts', node: 'src/node.ts', cli: 'src/cli.ts' }, outdir: 'dist', platform: 'neutral', mainFields: ['module', 'main'], external: [...Object.keys(NEEDS), 'node:*'],
+    entryPoints: { index: 'src/index.ts', node: 'src/node.ts', cli: 'src/cli.ts' }, outdir: 'dist', platform: 'neutral', mainFields: ['module', 'main'], external: [...Object.keys(NEEDS), 'node:*'], define: { __PAGEHTML_FONTS: defaultFonts() }, plugins: [harfbuzzBeside],
   });
+  await buildHarfbuzz(OUT);
   writeFileSync(join(OUT, 'cli.js'), `#!/usr/bin/env node\n${readFileSync(join(OUT, 'cli.js'), 'utf8')}`); chmodSync(join(OUT, 'cli.js'), 0o755);
   writeFileSync(join(OUT, 'index.d.ts'), `${readFileSync(join(HERE, 'src/types.ts'), 'utf8').replace(/^\/\/ What this.*\n/, '')}
 export declare const toPdf: Api['toPdf'];
 export declare const useBrotli: Api['useBrotli'];
 export declare const useSubsetter: Api['useSubsetter'];
-/** Thrown when there is no font at all to measure the text with. */
+/** Thrown when the file has fonts, and none of them can be read. */
 export declare class NoFontError extends Error {}
 `);
+  writeFileSync(join(OUT, 'THIRD-PARTY-NOTICES.txt'), `${FONTS_NOTICE}\n${HARFBUZZ_NOTICE}`);
   for (const f of ['README.md', 'LICENSE', 'NOTICE']) writeFileSync(join(OUT, f), readFileSync(join(HERE, f)));
   const { name, description, version, license } = own;
   // What is published is this folder. The package of the source stays `private`, so it cannot go out by mistake.

@@ -12,6 +12,8 @@ npx @pagehtml/pdf book.page.html book.pdf
 
 ## In a program
 
+Save it as `make.mjs`, and run `node make.mjs`:
+
 ```js example
 import { readFileSync, writeFileSync } from 'node:fs';
 import { toPdf } from '@pagehtml/pdf';
@@ -27,7 +29,7 @@ console.log(pages, 'pages', missing, notDone);
 - **The same file gives the same bytes:** no date is written in it.
 - **`missing` and `notDone`** say what did not come out as the file says it. Look at them before you send the PDF to others.
 
-Text is measured with the fonts that are in the file. When it carries none, give one, or `NoFontError` is thrown: `toPdf(file, { fonts: [{ family: 'Body', data: readFileSync('body.woff2') }] })`.
+Text is measured with the fonts that are in the file. When it carries none, Noto Serif is used, which has the letters of Hebrew, Greek, Cyrillic and Latin. To use another, give it: `toPdf(file, { fonts: [{ family: 'Body', data: readFileSync('body.woff2') }] })`.
 
 ## For a printing house
 
@@ -52,9 +54,11 @@ for (const f of findings) console.log(f.level, 'page', f.page + 1, f.says);
 - **With `x4: { date }`** as well, the file is written as PDF/X-4. A date is asked for because the standard wants one in the file.
 - **`findings`** says what may come out wrong: a font that is missing, a picture of too few dots, text by the cut, a narrow margin at the binding, too much ink. It stops nothing.
 
-There are no spot colors, no PDF/X-1a, and no laying out of pages on a press sheet.
+A PDF for a printing house has no bookmarks and no links. There are no spot colors, no PDF/X-1a, and no laying out of pages on a press sheet.
 
 ## In a browser
+
+**With a bundler,** such as esbuild, webpack or Vite, there is nothing to set up and no file to copy. In a project whose `package.json` says `"type": "commonjs"`, as `npm init -y` writes it, webpack takes `import` only from a file named `.mjs`; `require` works there too. The code runs in Safari, in Firefox, and in Chrome and Edge from version 115.
 
 Two things that Node finds by itself are given once, before the first call:
 
@@ -62,10 +66,10 @@ Two things that Node finds by itself are given once, before the first call:
 import { toPdf, useBrotli, useSubsetter } from '@pagehtml/pdf';
 
 useBrotli(decode); // for fonts that are packed as WOFF2
-useSubsetter(await (await fetch('/harfbuzz-subset.wasm')).arrayBuffer()); // from harfbuzzjs/dist
+useSubsetter(await (await fetch('/harfbuzz-subset.wasm')).arrayBuffer()); // a copy of node_modules/harfbuzzjs/dist/harfbuzz-subset.wasm
 ```
 
-Without the second, fonts go into the PDF whole, and it is larger.
+Both can be left out. Without the first, a font that is packed as WOFF2 cannot be read. Without the second, fonts go into the PDF whole, and it is larger.
 
 ## What it does not do
 
